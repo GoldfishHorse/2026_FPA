@@ -623,13 +623,16 @@ $\LaTeX$ 数学公式的基本语法结构有：
         &=\frac{1+\epsilon}{\epsilon}\mathbb{E}\left[\frac{|X|}{1+|X|}\right]
   \end{aligned}
   ```
-  $$  \begin{aligned}
-    P(|X|\ge \epsilon) & =\int_{|x|\ge\epsilon}\mathrm{d}F(x)\\
-        &=\frac{1+\epsilon}{\epsilon}\int_{|x|\ge\epsilon}\frac{\epsilon}{1+\epsilon}\mathrm{d}F(x)\\
-        &\leq\frac{1+\epsilon}{\epsilon}\int_{|x|\ge\epsilon}\frac{|x|}{1+|x|}\mathrm{d}F(x)\\
-        &\leq\frac{1+\epsilon}{\epsilon}\int_{\mathbb R}\frac{|x|}{1+|x|}\mathrm{d}F(x)\\
-        &=\frac{1+\epsilon}{\epsilon}\mathbb{E}\left[\frac{|X|}{1+|X|}\right]
-  \end{aligned}$$
+
+$$
+\begin{aligned}
+  P(|X|\ge \epsilon) & =\int_{|x|\ge\epsilon}\mathrm{d}F(x)\\
+      &=\frac{1+\epsilon}{\epsilon}\int_{|x|\ge\epsilon}\frac{\epsilon}{1+\epsilon}\mathrm{d}F(x)\\
+      &\leq\frac{1+\epsilon}{\epsilon}\int_{|x|\ge\epsilon}\frac{|x|}{1+|x|}\mathrm{d}F(x)\\
+      &\leq\frac{1+\epsilon}{\epsilon}\int_{\mathbb R}\frac{|x|}{1+|x|}\mathrm{d}F(x)\\
+      &=\frac{1+\epsilon}{\epsilon}\mathbb{E}\left[\frac{|X|}{1+|X|}\right]
+\end{aligned}
+$$
 
 
 如下是常见的一些 $\LaTeX$ 公式的例子，

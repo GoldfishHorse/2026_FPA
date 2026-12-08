@@ -1,39 +1,32 @@
 (function () {
-    'use strict';
-    
-    var katexMath = (function () {
-        var maths = document.querySelectorAll('.arithmatex'),
-            tex;
-    
-        for (var i = 0; i < maths.length; i++) {
-          tex = maths[i].textContent || maths[i].innerText;
-          if (tex.startsWith('\\(') && tex.endsWith('\\)')) {
-            katex.render(tex.slice(2, -2), maths[i], {'displayMode': false});
-          } else if (tex.startsWith('\\[') && tex.endsWith('\\]')) {
-            katex.render(tex.slice(2, -2), maths[i], {'displayMode': true});
-          }
-        }
-    });
-    
-    (function () {
-      var onReady = function onReady(fn) {
-        if (document.addEventListener) {
-          document.addEventListener("DOMContentLoaded", fn);
-        } else {
-          document.attachEvent("onreadystatechange", function () {
-            if (document.readyState === "interactive") {
-              fn();
-            }
-          });
-        }
-      };
-    
-      onReady(function () {
-        if (typeof katex !== "undefined") {
-          katexMath();
-        }
+  "use strict";
+
+  function renderMath() {
+    if (typeof katex === "undefined") return;
+
+    document.querySelectorAll(".arithmatex, .math.inline, .math.display").forEach(function (element) {
+      if (element.querySelector(".katex")) return;
+
+      var source = element.textContent.trim();
+      var displayMode = source.startsWith("\\[") && source.endsWith("\\]");
+      var inlineMode = source.startsWith("\\(") && source.endsWith("\\)");
+      if (!displayMode && !inlineMode) return;
+
+      katex.render(source.slice(2, -2), element, {
+        displayMode: displayMode,
+        throwOnError: false
       });
-    })();
-    
-    }());
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderMath);
+  } else {
+    renderMath();
+  }
+
+  if (typeof document$ !== "undefined") {
+    document$.subscribe(renderMath);
+  }
+}());
     
