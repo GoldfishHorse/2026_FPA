@@ -14,6 +14,7 @@
 - [编程规范](style/index.md)：如何写出优雅、不容易出错的代码
 - [Shell 基础与 CLI 工具入门](shell/index.md)：认识终端和 Shell，学习包管理器、Vim 与 GNU Make 的基本用法
 - [Git、GitHub 与开源基础](git/index.md)：使用 Git 管理版本，通过 GitHub 参与协作，了解开源软件与许可证
+- [Markdown 语法及应用](markdown/index.md)：用 Markdown 编写文档，并了解表格、公式、图表及网站发布
 - 杂谈
     - [浅谈 C 语言的数据类型](misc/c-types.md)：进一步理解 C 语言的类型与声明
     - [排序算法可视化](misc/sorting.md)：通过交互动画和 C 代码，了解冒泡、选择、插入、快速、归并和堆排序

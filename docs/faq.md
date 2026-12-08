@@ -115,3 +115,7 @@ C# 是另一种语言，也不要和 C++ 或 C 搞混了。
 ## `int *p[]` 和 `int (*p)[]` 如何区分？
 
 见[阅读复杂声明](misc/c-types.md#complex-declarations)。
+
+## 我在写大作业时想实现 GUI 页面，可以用什么图形库？
+
+我们没有任何限制，鼓励大家自己尝试用任意的图形库，包括但不限于 [ACLlib](https://github.com/wengkai/ACLLib)、[SDL](https://github.com/libsdl-org/SDL)、[easyx](https://easyx.cn/)、[raylib](https://github.com/raysan5/raylib) 、[Nuklear](https://github.com/Immediate-Mode-UI/Nuklear) 等等。

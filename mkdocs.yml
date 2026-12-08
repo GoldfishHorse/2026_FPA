@@ -25,6 +25,7 @@ nav:
       - Git 基础: git/git.md
       - GitHub 与项目协作: git/github.md
       - 开源软件与许可证: git/open-source.md
+  - Markdown 语法及应用: markdown/index.md
   - 杂谈:
       - 浅谈 C 语言的数据类型: misc/c-types.md
       - 排序算法可视化: misc/sorting.md
@@ -74,6 +75,7 @@ extra_css:
 
 markdown_extensions:
   - admonition # mkdocs 警告框
+  - footnotes # 脚注
   - md_in_html # 脚注
   - meta # 自定义文章元数据
   - pymdownx.keys # 键盘按键
@@ -85,7 +87,7 @@ markdown_extensions:
       custom_fences:
         - name: mermaid
           class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+          format: !!python/name:pymdownx.superfences.fence_div_format
   - pymdownx.critic
   - pymdownx.arithmatex: # 数学公式的 TeX 语法支持
       generic: true

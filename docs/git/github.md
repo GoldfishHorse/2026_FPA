@@ -76,6 +76,7 @@ git push -u origin main                                              # 第一次
 
 如果在已经关联某个远程仓库时，要重新关联别的仓库地址，可以通过 `git remote set-url origin <url>` 进行修改。
 
+<a id="github_pages"></a>
 
 ### GitHub 的自动化与网页发布功能
 

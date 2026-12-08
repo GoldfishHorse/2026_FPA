@@ -135,7 +135,7 @@ VS Code 跨平台、插件丰富，今后的课程和项目中也能继续使用
 !!! warning
     请注意，Visual Studio Code <img src="https://code.visualstudio.com/assets/branding/code-stable.png" alt="VSC" width="24" height="24" style="vertical-align: middle;">  **不是** Visual Studio<img src="https://images.icon-icons.com/112/PNG/512/visual_studio_18908.png" alt="VS" width="24" height="24" style="vertical-align: middle;"> 。不要弄混了，不要用后者。
 
-### 1. 安装 VS Code 和 C/C++ 扩展
+### 安装 VS Code 和 C/C++ 扩展
 
 从 [VS Code 官网](https://code.visualstudio.com/)  下载对应系统的安装包。Windows 安装程序中建议勾选“添加到 PATH”和“将 Code 注册为受支持的文件类型的编辑器”。
 
@@ -171,7 +171,7 @@ VS Code 跨平台、插件丰富，今后的课程和项目中也能继续使用
 
 </div>
 
-### 2. 安装编译器
+### 安装编译器
 
 #### Windows
 
@@ -262,7 +262,7 @@ clang --version
 ```
 检查 Clang 是否安装完成。如果可以正常显示版本信息，即说明编译器可用。
 
-### 3. VSCode 使用的一个简单示例
+### VSCode 使用的一个简单示例
 
 如下是 VS Code 的页面：
 

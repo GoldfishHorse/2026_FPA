@@ -434,7 +434,7 @@ LLM: 在命令行里下载一个 URL，常用的两个工具是 `curl` 和 `wget
 
 ---
 
-### 1. 使用 `curl`
+### 使用 `curl`
 
 ```bash
 curl -O https://example.com/filename.zip
@@ -456,7 +456,7 @@ curl -k -O https://example.com/filename.zip
 
 ---
 
-### 2. 使用 `wget`
+### 使用 `wget`
 
 如果你的系统里安装了 `wget`，可以这样用：
 
