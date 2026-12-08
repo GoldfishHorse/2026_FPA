@@ -602,17 +602,18 @@ $$
 ````
 
 <div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
-<p>对于实数 <span class="math inline">\(a,b\)</span>，有 <span class="math inline">\(a^2+b^2\ge 2ab\)</span>。</p>
-<span class="math display">\[
+<p>对于实数 <span class="arithmatex">\(a,b\)</span>，有 <span class="arithmatex">\(a^2+b^2\ge 2ab\)</span>。</p>
+<div class="arithmatex">\[
 \sum_{k=1}^{n} k = \frac{n(n+1)}{2}.
-\]</span></div>
+\]</div>
+</div>
 
 $\LaTeX$ 数学公式的基本语法结构有：
 
 + *命令*：以反斜杠 `\` 开头，如 \alpha、\sum
 + *参数*：部分命令后面可以增加参数，必选参数用花括号 `{}` 包围、可选参数用 `[]` 包围，如
-  - `\frac{a}{b}` 代表向 `\frac` 命令（代表分式）传入两个参数：字母 `a` 和字母 `b`， 渲染结果为 $\frac{a}{b}$。
-  - `\sqrt{5}` → $\sqrt{5}$；`\sqrt[3]{5}` → $\sqrt[3]{5}$。
+    - `\frac{a}{b}` 代表向 `\frac` 命令（代表分式）传入两个参数：字母 `a` 和字母 `b`， 渲染结果为 $\frac{a}{b}$。
+    - `\sqrt{5}` → $\sqrt{5}$；`\sqrt[3]{5}` → $\sqrt[3]{5}$。
 + *环境*：用 `\begin{环境名}` 开始、`\end{环境名}` 结束，中间的内容整体套用某种规则。例如 `aligned` 环境，它的作用是：罗列多行公式（用双反斜杠 `\\` 换行）、并对每行公式按照 `&` 符号的位置进行对齐。如下例：
   ```
   \begin{aligned}
@@ -648,7 +649,7 @@ $$
 | 二重积分 | $\displaystyle\iint_D f(x,y)\mathrm{d}x\mathrm{d}y$              | `\iint_D f(x,y)\mathrm{d}x\mathrm{d}y`               | 围道积分 | $\displaystyle\oint_C f(z)\mathrm{d}z$                            | `\oint_C f(z)\mathrm{d}z`                           |
 | 希腊字母 | $\alpha,\beta,\gamma,\theta$            | `\alpha,\beta,\gamma,\theta`           | 数学字体 | $\mathbb{R},\mathcal{F}$                       | `\mathbb{R},\mathcal{F}`                     |
 | 向量   | $\boldsymbol{x}$                        | `\boldsymbol{x}`                       | 梯度   | $\nabla f(x)$                                  | `\nabla f(x)`                                |
-| 绝对值  | $\lvert x\rvert$                        | `\lvert x\rvert`  或 `\|x\|`                     | 范数   | $\lVert x\rVert_2$                             | `\lVert x\rVert_2`   或 `\\|x\\|`                         |
+| 绝对值  | $\lvert x\rvert$                        | `\lvert x\rvert`  或 <code>&#124;x&#124;</code>                     | 范数   | $\lVert x\rVert_2$                             | `\lVert x\rVert_2`   或 <code>\&#124;x\&#124;_2</code>                         |
 | 内积   | $\langle x,y\rangle$                    | `\langle x,y\rangle`                   | 集合关系 | $A\subset B$                                 | `A\subset B`                               |
 | 组合数  | $\displaystyle\binom{n}{k}$      | `\binom{n}{k}`  或 `n \choose k`               | 不等式  | $a\leq b$                                      | `a\leq b`                                    |
 | 矩阵   | $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ | `\begin{pmatrix}a&b\\c&d\end{pmatrix}` | 分段函数 | $\begin{cases}x,&x\geq0\\-x,&x<0\end{cases}$ | `\begin{cases}x,&x\geq0\\-x,&x<0\end{cases}` |
@@ -1001,8 +1002,8 @@ mdBook 会根据这些条目生成目录，并将相应的 Markdown 文件转换
 - [Markdown 教程 | 菜鸟教程](https://www.runoob.com/markdown/md-tutorial.html)
 - [Basic writing and formatting syntax - GitHub Docs](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
 - Vader_ZH 前辈在 CC98 上的教程：
-  - 【学习天地】Markdown使用指南——面向小白的markdown学习指引 <https://www.cc98.org/topic/6091084> 复制本链接到浏览器或者打开【CC98】微信小程序查看~
-  - 【学习天地】VSCode+MPE：远比LaTeX容易上手的排版工具——一份面向小白的Markdown排版教程 <https://www.cc98.org/topic/6090584> 复制本链接到浏览器或者打开【CC98】微信小程序查看~
+    - 【学习天地】Markdown使用指南——面向小白的markdown学习指引 <https://www.cc98.org/topic/6091084> 复制本链接到浏览器或者打开【CC98】微信小程序查看~
+    - 【学习天地】VSCode+MPE：远比LaTeX容易上手的排版工具——一份面向小白的Markdown排版教程 <https://www.cc98.org/topic/6090584> 复制本链接到浏览器或者打开【CC98】微信小程序查看~
 - TonyCrane 的文档：
-  - [常见错误用法集锦](https://hypotensor.tonycrane.cc/ta/markdown/syntax/)
-  - [其他编写建议](https://hypotensor.tonycrane.cc/ta/markdown/suggestions/)
+    - [常见错误用法集锦](https://hypotensor.tonycrane.cc/ta/markdown/syntax/)
+    - [其他编写建议](https://hypotensor.tonycrane.cc/ta/markdown/suggestions/)
