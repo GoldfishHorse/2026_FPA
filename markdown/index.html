@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html class="no-js" lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="浙江大学 2026-2027 秋冬《程序设计与算法基础》课程网站" name="description"/>
+<link href="https://goldfishhorse.github.io/2026_FPA/markdown/" rel="canonical"/>
+<link href="../git/open-source/" rel="prev"/>
+<link href="../misc/c-types/" rel="next"/>
+<link href="../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Markdown 语法及应用 - ZJU FPA 2026 Fall</title>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../css/heti.css" rel="stylesheet"/>
+<link href="../assets/katex/katex.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:500,500i,600,600i&amp;display=fallback" rel="stylesheet"/>
+<link href="../css/custom.css" rel="stylesheet"/>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#markdown">
+          跳转至
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="页眉" class="md-header__inner md-grid">
+<a aria-label="ZJU FPA 2026 Fall" class="md-header__button md-logo" data-md-component="logo" href=".." title="ZJU FPA 2026 Fall">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            ZJU FPA 2026 Fall
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Markdown 语法及应用
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="夜间模式" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="夜间模式">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+<input aria-label="日间模式" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="teal" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="日间模式">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="搜索" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="搜索" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="查找" class="md-search__options">
+<button aria-label="清空当前内容" class="md-search__icon md-icon" tabindex="-1" title="清空当前内容" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/GoldfishHorse/2026_FPA/" title="前往仓库">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GoldfishHorse/2026_FPA
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="导航栏" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="ZJU FPA 2026 Fall" class="md-nav__button md-logo" data-md-component="logo" href=".." title="ZJU FPA 2026 Fall">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    ZJU FPA 2026 Fall
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/GoldfishHorse/2026_FPA/" title="前往仓库">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GoldfishHorse/2026_FPA
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    主页
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../env/">
+<span class="md-ellipsis">
+    
+  
+    开发环境安装与第一次编译运行
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../debug/">
+<span class="md-ellipsis">
+    
+  
+    调试技术
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../style/">
+<span class="md-ellipsis">
+    
+  
+    编程规范
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Shell 基础与 CLI 工具入门
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Shell 基础与 CLI 工具入门
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../shell/">
+<span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../shell/shell/">
+<span class="md-ellipsis">
+    
+  
+    终端和 Shell 基础
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../shell/package-manager/">
+<span class="md-ellipsis">
+    
+  
+    包管理器
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../shell/vim/">
+<span class="md-ellipsis">
+    
+  
+    Vim
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../shell/make/">
+<span class="md-ellipsis">
+    
+  
+    GNU Make
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Git、GitHub 与开源基础
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Git、GitHub 与开源基础
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../git/">
+<span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../git/git/">
+<span class="md-ellipsis">
+    
+  
+    Git 基础
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../git/github/">
+<span class="md-ellipsis">
+    
+  
+    GitHub 与项目协作
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../git/open-source/">
+<span class="md-ellipsis">
+    
+  
+    开源软件与许可证
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Markdown 语法及应用
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Markdown 语法及应用
+  
+
+    
+  </span>
+</a>
+<nav aria-label="目录" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#markdown_1">
+<span class="md-ellipsis">
+      
+        Markdown 简介
+      
+    </span>
+</a>
+<nav aria-label="Markdown 简介" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_1">
+<span class="md-ellipsis">
+      
+        起源与设计目标
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#markdownhtml-css">
+<span class="md-ellipsis">
+      
+        结构与样式：Markdown、HTML 和 CSS
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#markdown_2">
+<span class="md-ellipsis">
+      
+        不同的 Markdown 语法
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#markdown_3">
+<span class="md-ellipsis">
+      
+        Markdown 的基础语法
+      
+    </span>
+</a>
+<nav aria-label="Markdown 的基础语法" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_2">
+<span class="md-ellipsis">
+      
+        标题
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_3">
+<span class="md-ellipsis">
+      
+        段落、空行与换行
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_4">
+<span class="md-ellipsis">
+      
+        引用块
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_5">
+<span class="md-ellipsis">
+      
+        无序列表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_6">
+<span class="md-ellipsis">
+      
+        有序列表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_7">
+<span class="md-ellipsis">
+      
+        分隔线
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_8">
+<span class="md-ellipsis">
+      
+        代码块：缩进与围栏
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_9">
+<span class="md-ellipsis">
+      
+        行内文字格式与转义
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_10">
+<span class="md-ellipsis">
+      
+        图片与资源路径
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_11">
+<span class="md-ellipsis">
+      
+        超链接
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#html">
+<span class="md-ellipsis">
+      
+        内联 HTML
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_12">
+<span class="md-ellipsis">
+      
+        表格、脚注、任务、公式与图表
+      
+    </span>
+</a>
+<nav aria-label="表格、脚注、任务、公式与图表" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_13">
+<span class="md-ellipsis">
+      
+        表格
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_14">
+<span class="md-ellipsis">
+      
+        脚注
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_15">
+<span class="md-ellipsis">
+      
+        任务列表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#latexmathjax-katex">
+<span class="md-ellipsis">
+      
+        数学公式：LaTeX、MathJax 与 KaTeX
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mermaid">
+<span class="md-ellipsis">
+      
+        Mermaid：用文字描述图表
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_16">
+<span class="md-ellipsis">
+      
+        选择编辑器与解析工具
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#markdown_4">
+<span class="md-ellipsis">
+      
+        Markdown 的其他实际应用
+      
+    </span>
+</a>
+<nav aria-label="Markdown 的其他实际应用" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mkdocs">
+<span class="md-ellipsis">
+      
+        MkDocs：搭建文档网站
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#hexo-markdown">
+<span class="md-ellipsis">
+      
+        Hexo：用 Markdown 编写个人博客
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#markdown_5">
+<span class="md-ellipsis">
+      
+        使用 Markdown 制作演示文稿
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_17">
+<span class="md-ellipsis">
+      
+        在线书籍与其他文档工具
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_18">
+<span class="md-ellipsis">
+      
+        参考资料和进一步阅读
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    杂谈
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_8_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    杂谈
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../misc/c-types/">
+<span class="md-ellipsis">
+    
+  
+    浅谈 C 语言的数据类型
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../misc/sorting/">
+<span class="md-ellipsis">
+    
+  
+    排序算法可视化
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../howtoask/">
+<span class="md-ellipsis">
+    
+  
+    提问指南
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../faq/">
+<span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="目录" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#markdown_1">
+<span class="md-ellipsis">
+      
+        Markdown 简介
+      
+    </span>
+</a>
+<nav aria-label="Markdown 简介" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_1">
+<span class="md-ellipsis">
+      
+        起源与设计目标
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#markdownhtml-css">
+<span class="md-ellipsis">
+      
+        结构与样式：Markdown、HTML 和 CSS
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#markdown_2">
+<span class="md-ellipsis">
+      
+        不同的 Markdown 语法
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#markdown_3">
+<span class="md-ellipsis">
+      
+        Markdown 的基础语法
+      
+    </span>
+</a>
+<nav aria-label="Markdown 的基础语法" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_2">
+<span class="md-ellipsis">
+      
+        标题
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_3">
+<span class="md-ellipsis">
+      
+        段落、空行与换行
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_4">
+<span class="md-ellipsis">
+      
+        引用块
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_5">
+<span class="md-ellipsis">
+      
+        无序列表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_6">
+<span class="md-ellipsis">
+      
+        有序列表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_7">
+<span class="md-ellipsis">
+      
+        分隔线
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_8">
+<span class="md-ellipsis">
+      
+        代码块：缩进与围栏
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_9">
+<span class="md-ellipsis">
+      
+        行内文字格式与转义
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_10">
+<span class="md-ellipsis">
+      
+        图片与资源路径
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_11">
+<span class="md-ellipsis">
+      
+        超链接
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#html">
+<span class="md-ellipsis">
+      
+        内联 HTML
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_12">
+<span class="md-ellipsis">
+      
+        表格、脚注、任务、公式与图表
+      
+    </span>
+</a>
+<nav aria-label="表格、脚注、任务、公式与图表" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_13">
+<span class="md-ellipsis">
+      
+        表格
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_14">
+<span class="md-ellipsis">
+      
+        脚注
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_15">
+<span class="md-ellipsis">
+      
+        任务列表
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#latexmathjax-katex">
+<span class="md-ellipsis">
+      
+        数学公式：LaTeX、MathJax 与 KaTeX
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mermaid">
+<span class="md-ellipsis">
+      
+        Mermaid：用文字描述图表
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_16">
+<span class="md-ellipsis">
+      
+        选择编辑器与解析工具
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#markdown_4">
+<span class="md-ellipsis">
+      
+        Markdown 的其他实际应用
+      
+    </span>
+</a>
+<nav aria-label="Markdown 的其他实际应用" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mkdocs">
+<span class="md-ellipsis">
+      
+        MkDocs：搭建文档网站
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#hexo-markdown">
+<span class="md-ellipsis">
+      
+        Hexo：用 Markdown 编写个人博客
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#markdown_5">
+<span class="md-ellipsis">
+      
+        使用 Markdown 制作演示文稿
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_17">
+<span class="md-ellipsis">
+      
+        在线书籍与其他文档工具
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_18">
+<span class="md-ellipsis">
+      
+        参考资料和进一步阅读
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="markdown"><span>Markdown<span class="heti-spacing"> </span></span>语法及应用</h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>本文整理自浙江大学竺可桢学院<span class="heti-skip"><span class="heti-spacing"> </span>2023<span class="heti-spacing"> </span></span>年秋冬学期“实用技能拾遗”第三讲《<span>Markdown<span class="heti-spacing"> </span></span>语法及应用<heti-adjacent class="heti-adjacent-half">》</heti-adjacent>，并参考对应的讲座录音整理文字。原讲者：<a href="https://github.com/TonyCrane">@TonyCrane</a>。参见<a href="https://slides.tonycrane.cc/PracticalSkillsTutorial/2023-fall-ckc/lec3/">原版幻灯片</a>、<a href="https://github.com/TonyCrane/PracticalSkillsTutorial/blob/master/slides/src/lec3.md">幻灯片<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>源码</a>与<a href="https://www.bilibili.com/video/BV1pu4y1j7kA">讲座回放<span><span class="heti-spacing"> </span>BV1pu4y1j7kA</span></a>。</p>
+<p><img alt="原版封面" src="https://raw.githubusercontent.com/TonyCrane/PracticalSkillsTutorial/master/slides/src/lec3/cover.png" style="display: block; margin: 0 auto; max-width: 100%;"/></p>
+</div>
+<p>写一份实验报告、整理阅读笔记、维护<span class="heti-skip"><span class="heti-spacing"> </span>GitHub<span class="heti-spacing"> </span></span>仓库的<span><span class="heti-spacing"> </span>README</span>，乃至制作个人网站，都会涉及到使用<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>进行排版。<a href="https://en.wikipedia.org/wiki/Markdown">Markdown</a> <img src="./graph/Markdown-mark.svg" width="25"/> 是用来解决这样的问题：怎样在记录文字的同时，清楚地表达标题、段落、表格、列表和代码等结构？诚然，直接编写<span class="heti-skip"><span class="heti-spacing"> </span>HTML<span class="heti-spacing"> </span></span>能够实现这些效果，然而这写起来实在过于麻烦。<span>Markdown<span class="heti-spacing"> </span></span>可以做到用少量标记符号描述文档结构，十分地简洁、易于上手和使用，并且，它可以轻松转换为<span><span class="heti-spacing"> </span>HTML</span>、<span>PDF<span class="heti-spacing"> </span></span>等，满足不同的发布需求。</p>
+<p>举一个简单的例子，下列几行文字已经是一份完整的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文档：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span>
+<span class="normal"><a href="#__codelineno-0-6">6</a></span>
+<span class="normal"><a href="#__codelineno-0-7">7</a></span>
+<span class="normal"><a href="#__codelineno-0-8">8</a></span>
+<span class="normal"><a href="#__codelineno-0-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="gh"># 一份阅读笔记</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="gu">## 主要结论</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a>这是一份关于 <span class="gs">**C程**</span> 的笔记。
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="k">-</span><span class="w"> </span>阅读教材
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="k">-</span><span class="w"> </span>整理证明
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="k">-</span><span class="w"> </span>记录[参考资料](https://www.bilibili.com/video/BV1GJ411x7h7/)
+</span></code></pre></div></td></tr></table></div>
+<p>我们使用普通文本编辑器输入上述内容，保存为 <code>note.md</code> 后，支持<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>的网站或软件则会将它显示为包含标题、加粗文字、列表和超链接的页面。如下所示：</p>
+<div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
+<h1>一份阅读笔记</h1>
+<h2>主要结论</h2>
+<p>这是一份关于 <strong><span>C<span class="heti-spacing"> </span></span>程</strong> 的笔记。</p>
+<ul>
+<li>阅读教材</li>
+<li>整理证明</li>
+<li>记录<a href="https://www.bilibili.com/video/BV1GJ411x7h7/">参考资料</a></li>
+</ul>
+</div>
+<p>关于如何让一份 <code>.md</code> 源文件显示为上面的样子，请见后文的<a href="#md_tools">选择编辑器与解析工具</a>。</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><span>2016<span class="heti-spacing"> </span></span>年，浙江大学<span class="heti-skip"><span class="heti-spacing"> </span>CC98<span class="heti-spacing"> </span></span>论坛正式推出了使用<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>发帖的新功能<heti-adjacent class="heti-adjacent-half">：</heti-adjacent>【集思广益】<span>CC98 Markdown<span class="heti-spacing"> </span></span>功能说明与反馈<a href="https://www.cc98.org/topic/4625904"><span class="heti-skip"><span class="heti-spacing"> </span>https://www.cc98.org/topic/4625904<span class="heti-spacing"> </span></span></a>复制本链接到浏览器或者打开【CC98】微信小程序查看<span><span class="heti-spacing"> </span>~</span>
+后来，这一功能也得到了陆续改进和完善。
+<del>大家学会了<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>后，可以快乐地换种方式水贴啦</del></p>
+</div>
+<h2 id="markdown_1"><span>Markdown<span class="heti-spacing"> </span></span>简介</h2>
+<h3 id="_1">起源与设计目标</h3>
+<p><span>2004<span class="heti-spacing"> </span></span>年，<span>John Gruber<span class="heti-spacing"> </span></span>发布了<a href="https://daringfireball.net/projects/markdown"><span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span></a>的最初说明。他对<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>的目标有一句简洁的概括：</p>
+<blockquote>
+<p>Markdown is intended to be as easy-to-read and easy-to-write as is feasible.</p>
+</blockquote>
+<p>在设计之初，<span>Markdown<span class="heti-spacing"> </span></span>借鉴了纯文本电子邮件中的书写习惯：行首使用简短符号，例如 <code>-</code> 或 <code>+</code> 表示列表，使用星号表示强调，用空行区分段落。所以，打开<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>源文件时，即使尚未进行转换，读者也能够辨认内容之间的关系。</p>
+<p><span>Markdown<span class="heti-spacing"> </span></span>属于轻量级标记语言（markup language<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。所谓“标记语言”，指的是通过文本中的特定符号说明内容的结构和含义。显示网页的<a href="https://en.wikipedia.org/wiki/HTML"><span><span class="heti-spacing"> </span>HTML</span></a>（Hypertext Markup Language） 也是标记语言：它通过 <code>&lt;h1&gt;</code>、<code>&lt;p&gt;</code>、<code>&lt;ul&gt;</code>、<code>&lt;li&gt;</code> 等标签表示标题、段落和列表；但<span class="heti-skip"><span class="heti-spacing"> </span>HTML<span class="heti-spacing"> </span></span>有非常多的标签，写起来也往往十分麻烦。<span>Markdown<span class="heti-spacing"> </span></span>里，这些结构对应较短的写法，我们能够直接在纯文本中完成写作。</p>
+<p><span>Markdown<span class="heti-spacing"> </span></span>能方便地直接转换成<span><span class="heti-spacing"> </span>HTML</span>，见下例：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span>
+<span class="normal"><a href="#__codelineno-1-5">5</a></span>
+<span class="normal"><a href="#__codelineno-1-6">6</a></span>
+<span class="normal"><a href="#__codelineno-1-7">7</a></span>
+<span class="normal"><a href="#__codelineno-1-8">8</a></span>
+<span class="normal"><a href="#__codelineno-1-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="gh"># This is a heading</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="gu">## This is a sub-heading</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4"></a>This is a paragraph. and:
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="k">-</span><span class="w"> </span><span class="ge">*emphasis*</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="k">-</span><span class="w"> </span><span class="gs">**strong importance**</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="k">-</span><span class="w"> </span><span class="sb">`code`</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="k">-</span><span class="w"> </span>[<span class="nt">links</span>](<span class="na">some/url</span>)
+</span></code></pre></div></td></tr></table></div>
+<p>经过解析器转换，可以得到与之对应的<span><span class="heti-spacing"> </span>HTML</span>：</p>
+<div class="language-html highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span>
+<span class="normal"><a href="#__codelineno-2-5">5</a></span>
+<span class="normal"><a href="#__codelineno-2-6">6</a></span>
+<span class="normal"><a href="#__codelineno-2-7">7</a></span>
+<span class="normal"><a href="#__codelineno-2-8">8</a></span>
+<span class="normal"><a href="#__codelineno-2-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>This is a heading<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>This is a sub-heading<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>This is a paragraph. and:<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5"></a>  <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">em</span><span class="p">&gt;</span>emphasis<span class="p">&lt;/</span><span class="nt">em</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6"></a>  <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>strong importance<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7"></a>  <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">code</span><span class="p">&gt;</span>code<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8"></a>  <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"some/url"</span><span class="p">&gt;</span>links<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="markdownhtml-css">结构与样式：Markdown、<span>HTML<span class="heti-spacing"> </span></span>和<span><span class="heti-spacing"> </span>CSS</span></h3>
+<p><span>Markdown<span class="heti-spacing"> </span></span>是一种标记语言，而非排版语言；因此，本质上它只提供结构，并不决定视觉上的任何效果。这里，我们必须要把文档的<em>结构</em>和视觉上的<em>样式</em>分开理解。</p>
+<p>比如，我们在<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>中写下 <code>## 主要结论</code> ，指定一段文字属于二级标题；转换后的<span class="heti-skip"><span class="heti-spacing"> </span>HTML<span class="heti-spacing"> </span></span>对应 <code>&lt;h2&gt;主要结论&lt;/h2&gt;</code> 。然而，标题显示多大、使用什么字体、采用什么颜色，则由网页的<a href="https://en.wikipedia.org/wiki/CSS"><span><span class="heti-spacing"> </span>CSS</span></a>（Cascading Style Sheets，层叠样式表）决定。</p>
+<p style="text-align: center;"><img alt="Markdown、HTML 与 CSS 之间的关系" src="https://raw.githubusercontent.com/TonyCrane/PracticalSkillsTutorial/master/slides/src/lec3/essential.png" style="max-width: 100%;"/></p>
+<p style="text-align: center;"><small>Credit: <a href="https://github.com/TonyCrane">TonyCrane</a></small></p>
+<p>所以，同一份<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件，上传到<span><span class="heti-spacing"> </span>GitHub</span>、放进个人笔记软件，或用于网站页面，都可以拥有不同的视觉效果。这种分工也让文档易于维护。一组笔记可以统一更换网站主题，无须逐篇修改标题和段落；此外，配合<span class="heti-skip"><span class="heti-spacing"> </span>Git<span class="heti-spacing"> </span></span>使用，也可以直接比较 <code>.md</code> 文件中的文字变化（见<a href="../git/"><span><span class="heti-spacing"> </span>Git</span>、<span>GitHub<span class="heti-spacing"> </span></span>与开源基础</a><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</p>
+<h3 id="markdown_2">不同的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>语法</h3>
+<p><span>Gruber<span class="heti-spacing"> </span></span>最初的语法说明篇幅较短，对一些细节没有给出完整的解析规则。随着不同工具和网站分别实现<span><span class="heti-spacing"> </span>Markdown</span>，支持的语法也逐渐出现了细微差别。</p>
+<p>后来，<a href="https://spec.commonmark.org/"><span>CommonMark<span class="heti-spacing"> </span></span></a>对语法细节作了系统规定，规范中附有大量输入、输出示例。<span>2016<span class="heti-spacing"> </span></span>年前后，<span>CommonMark<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>GitHub Flavored Markdown<span class="heti-spacing"> </span></span>等规范进一步发展，使不同程序之间的兼容性有了更清晰的依据。一些可以参考的主要规范和文档有：</p>
+<ul>
+<li><a href="https://daringfireball.net/projects/markdown"><span>John Gruber<span class="heti-spacing"> </span></span>的原始<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>说明</a>，介绍最早的语法与设计思路。</li>
+<li><a href="https://spec.commonmark.org/0.30/"><span>CommonMark<span class="heti-spacing"> </span></span>规范</a>，详细定义标题、段落、列表、代码块等基础语法。</li>
+<li><a href="https://github.github.com/gfm/">GitHub Flavored Markdown（GFM<heti-adjacent class="heti-adjacent-half">）</heti-adjacent></a>，在<span class="heti-skip"><span class="heti-spacing"> </span>CommonMark<span class="heti-spacing"> </span></span>基础上添加表格、任务列表、删除线和自动链接等功能，应用于<span class="heti-skip"><span class="heti-spacing"> </span>GitHub<span class="heti-spacing"> </span></span>的<span><span class="heti-spacing"> </span>README</span>、Issue、<span>Pull Request<span class="heti-spacing"> </span></span>等页面。</li>
+<li><a href="https://pandoc.org/MANUAL.html#pandocs-markdown"><span>Pandoc<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>规范</a>，服务于跨格式文档转换，拥有自己的扩展规则。</li>
+<li><a href="https://support.typora.io/Markdown-Reference/"><span>Typora<span class="heti-spacing"> </span></span>的<span><span class="heti-spacing"> </span>Markdown Reference</span></a>，描述<span class="heti-skip"><span class="heti-spacing"> </span>Typora<span class="heti-spacing"> </span></span>编辑器所实现的语法。</li>
+</ul>
+<p>当然，一些最常见的基础语法都是通用的，下面先以<span class="heti-skip"><span class="heti-spacing"> </span>CommonMark<span class="heti-spacing"> </span></span>为基础介绍这些基础语法，然后再介绍其它的一些扩展。</p>
+<h2 id="markdown_3"><span>Markdown<span class="heti-spacing"> </span></span>的基础语法</h2>
+<h3 id="_2">标题</h3>
+<p><span>Markdown<span class="heti-spacing"> </span></span>最常用的标题写法称为 “<span>ATX<span class="heti-spacing"> </span></span>标题”：在行首写一至六个 <code>#</code>，随后留一个空格（注意空格必须要有<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，再写标题正文。<code>#</code> 的数量代表标题的层级。</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span>
+<span class="normal"><a href="#__codelineno-3-4">4</a></span>
+<span class="normal"><a href="#__codelineno-3-5">5</a></span>
+<span class="normal"><a href="#__codelineno-3-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="gh"># 一级标题</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="gu">## 二级标题</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="gu">### 三级标题</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="gu">#### 四级标题</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="gu">##### 五级标题</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="gu">###### 六级标题</span>
+</span></code></pre></div></td></tr></table></div>
+<p>相应的<span class="heti-skip"><span class="heti-spacing"> </span>HTML<span class="heti-spacing"> </span></span>标签依次为 <code>&lt;h1&gt;</code> 到 <code>&lt;h6&gt;</code>。样式类似于下面这样：</p>
+<div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
+<h1>一级标题</h1>
+<h2>二级标题</h2>
+<h3>三级标题</h3>
+<h4>四级标题</h4>
+<h5>五级标题</h5>
+<h6>六级标题</h6>
+</div>
+<p>另一种写法叫<span class="heti-skip"><span class="heti-spacing"> </span>Setext<span class="heti-spacing"> </span></span>标题。文字下一行的 <code>=</code> 表示一级标题，<code>-</code> 表示二级标题（符号重复一次或者多次均可）</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span>
+<span class="normal"><a href="#__codelineno-4-3">3</a></span>
+<span class="normal"><a href="#__codelineno-4-4">4</a></span>
+<span class="normal"><a href="#__codelineno-4-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="gh">一级标题</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="gh">======</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="gu">二级标题</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="gu">------</span>
+</span></code></pre></div></td></tr></table></div>
+<p><span>Setext<span class="heti-spacing"> </span></span>只能表示前两级标题。<span>ATX<span class="heti-spacing"> </span></span>可提供完整的六级结构，因而更适合需要多层次标题的文章。写作时可以使用一个一级标题作为文章标题，再依次使用二、三级标题划分章节。标题层级负责描述内容关系，显示大小则由样式调整。</p>
+<h3 id="_3">段落、空行与换行</h3>
+<p><span>Markdown<span class="heti-spacing"> </span></span>中，<em>空行</em>表示开始新的段落。例如：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a>这是第一段的第一句话。这是第一段的第二句话。
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a>这是第二段。
+</span></code></pre></div></td></tr></table></div>
+<p>一个完整段落对应的<span class="heti-skip"><span class="heti-spacing"> </span>HTML<span class="heti-spacing"> </span></span><code>&lt;p&gt;</code>标签。<span>CSS<span class="heti-spacing"> </span></span>对段落设置的上下间距，会让这两段文字在页面上分开。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>如果直接在<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>源文件里按<span class="keys"><kbd class="key-enter"><span class="heti-skip"><span class="heti-spacing"> </span>Enter<span class="heti-spacing"> </span></span></kbd></span>换行、但没有空一行，产生的是”软换行（soft line break）”：
+</p><div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a>这是同一段中的第一行。
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a>这是同一段中的第二行。
+</span></code></pre></div></td></tr></table></div>
+在 Markdown 中，这两句话仍然是同一个段落里的。“软换行”一般会被解析成空格符。
+</div>
+<p>若希望同一段文字在某个位置明确换行，可以在前一行末尾输入两个空格，或使用行末反斜杠。这种写法称为“硬换行（hard line break）”，对应<span class="heti-skip"><span class="heti-spacing"> </span>HTML<span class="heti-spacing"> </span></span>的 <code>&lt;br&gt;</code>：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
+<span class="normal"><a href="#__codelineno-7-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a>第一行文字。  
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a>第二行文字。
+</span></code></pre></div></td></tr></table></div>
+<p>上述代码中<heti-adjacent class="heti-adjacent-quarter">，</heti-adjacent>“第一行文字<heti-adjacent class="heti-adjacent-quarter">。</heti-adjacent>”后面有两个不可见的空格。也可以这么写：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1"></a>第一行文字。\
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2"></a>第二行文字。
+</span></code></pre></div></td></tr></table></div>
+<p>空格还有另一条规则：<span>Markdown<span class="heti-spacing"> </span></span>中，多个连续的普通空格会合并成一个。若需要插入具有明确宽度的一段空格，只能手写<span><span class="heti-spacing"> </span>HTML</span>，例如 <code>&amp;nbsp;</code>（不换行空格）和 <code>&amp;emsp;</code>（较宽的空格） 。</p>
+<h3 id="_4">引用块</h3>
+<p>引用块以 <code>&gt;</code> 开头，用于突出显示重要信息、或者引用一些其他人的句子。引用内也可以放入标题、列表和段落等。连续使用多个 <code>&gt;</code>，便能形成嵌套引用：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span>
+<span class="normal"><a href="#__codelineno-9-3">3</a></span>
+<span class="normal"><a href="#__codelineno-9-4">4</a></span>
+<span class="normal"><a href="#__codelineno-9-5">5</a></span>
+<span class="normal"><a href="#__codelineno-9-6">6</a></span>
+<span class="normal"><a href="#__codelineno-9-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="k">&gt; </span><span class="ge">## Quote</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="k">&gt; </span><span class="ge">第二行</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="k">&gt; </span><span class="ge">&gt; 第二层引用</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="k">&gt;</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5"></a><span class="ge">&gt; 回到第一层引用</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6"></a>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7"></a>退出引用，开始新的正文段落。
+</span></code></pre></div></td></tr></table></div>
+<p>其样式如下：</p>
+<div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
+<blockquote>
+<h2>Quote</h2>
+<p>第二行</p>
+<blockquote>
+<p>第二层引用</p>
+</blockquote>
+<p>回到第一层引用</p>
+</blockquote>
+<p>退出引用，开始新的正文段落。</p>
+</div>
+<h3 id="_5">无序列表</h3>
+<p>无序列表可以用 <code>-</code>、<code>+</code> 或 <code>*</code> 引入列表项（这三种符号任选一个均可<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，符号后面要留一个空格，例如：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span>
+<span class="normal"><a href="#__codelineno-10-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="k">-</span><span class="w"> </span>安装 Git
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="k">-</span><span class="w"> </span>创建项目
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="k">-</span><span class="w"> </span>编写 README
+</span></code></pre></div></td></tr></table></div>
+<p>列表可以逐层嵌套，只需要相对外层缩进，就可以表示嵌套一层的列表。如下例：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span>
+<span class="normal"><a href="#__codelineno-11-2">2</a></span>
+<span class="normal"><a href="#__codelineno-11-3">3</a></span>
+<span class="normal"><a href="#__codelineno-11-4">4</a></span>
+<span class="normal"><a href="#__codelineno-11-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="k">*</span><span class="w"> </span>第一层
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2"></a>    + 第二层
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3"></a><span class="w">        </span><span class="k">*</span><span class="w"> </span>第三层
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4"></a>    + 第二层
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5"></a><span class="k">*</span><span class="w"> </span>第一层
+</span></code></pre></div></td></tr></table></div>
+<p>其样式如：</p>
+<div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
+<ul>
+<li>第一层
+    <ul>
+<li>第二层
+        <ul>
+<li>第三层</li>
+</ul>
+</li>
+<li>第二层</li>
+</ul>
+</li>
+<li>第一层</li>
+</ul>
+</div>
+<p>缩进也可以帮我们用于确定一段内容属于哪一个列表项，见下例：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span>
+<span class="normal"><a href="#__codelineno-12-2">2</a></span>
+<span class="normal"><a href="#__codelineno-12-3">3</a></span>
+<span class="normal"><a href="#__codelineno-12-4">4</a></span>
+<span class="normal"><a href="#__codelineno-12-5">5</a></span>
+<span class="normal"><a href="#__codelineno-12-6">6</a></span>
+<span class="normal"><a href="#__codelineno-12-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="k">-</span><span class="w"> </span>下载软件
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="k">-</span><span class="w"> </span>配置环境
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4"></a>  在配置时确认程序已经加入 PATH。
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5"></a>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6"></a>  随后重新打开终端。
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7"></a><span class="k">-</span><span class="w"> </span>检查版本
+</span></code></pre></div></td></tr></table></div>
+<p>“配置环境”“在配置时确认程序已经加入<span><span class="heti-spacing"> </span>PATH</span>”“随后重新打开终端” 这三段属于同一个列表项。当然，列表项内部也可以继续嵌入代码块、引用块等等。</p>
+<h3 id="_6">有序列表</h3>
+<p>有序列表以数字加英文句点（<code>1.</code>）或右括号（<code>1)</code>）开始，后面接一个空格：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">1</a></span>
+<span class="normal"><a href="#__codelineno-13-2">2</a></span>
+<span class="normal"><a href="#__codelineno-13-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="k">1.</span> 下载源文件
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2"></a><span class="k">2.</span> 修改内容
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3"></a><span class="k">3.</span> 提交更改
+</span></code></pre></div></td></tr></table></div>
+<p>在<span class="heti-skip"><span class="heti-spacing"> </span>CommonMark<span class="heti-spacing"> </span></span>中，第一个列表项的数字决定起始编号。例如，若首项以 <code>5.</code> 开始，那么后续条目按顺序编号就是<span><span class="heti-spacing"> </span>6</span>、7，……。</p>
+<p>有序列表与无序列表可以互相嵌套：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1">1</a></span>
+<span class="normal"><a href="#__codelineno-14-2">2</a></span>
+<span class="normal"><a href="#__codelineno-14-3">3</a></span>
+<span class="normal"><a href="#__codelineno-14-4">4</a></span>
+<span class="normal"><a href="#__codelineno-14-5">5</a></span>
+<span class="normal"><a href="#__codelineno-14-6">6</a></span>
+<span class="normal"><a href="#__codelineno-14-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="k">1.</span> 准备文件
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2"></a><span class="w">   </span><span class="k">-</span><span class="w"> </span>README.md
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3"></a><span class="w">   </span><span class="k">-</span><span class="w"> </span>images/
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4"></a><span class="k">2.</span> 编写内容
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5"></a><span class="w">   </span><span class="k">-</span><span class="w"> </span>标题与段落
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6"></a><span class="w">   </span><span class="k">-</span><span class="w"> </span>图片与链接
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7"></a><span class="k">3.</span> 检查显示效果
+</span></code></pre></div></td></tr></table></div>
+<p>样式例如：</p>
+<div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
+<ol>
+<li>准备文件
+    <ul>
+<li>README.md</li>
+<li>images/</li>
+</ul>
+</li>
+<li>编写内容
+    <ul>
+<li>标题与段落</li>
+<li>图片与链接</li>
+</ul>
+</li>
+<li>检查显示效果</li>
+</ol>
+</div>
+<h3 id="_7">分隔线</h3>
+<p>单独一行中使用至少三个 <code>*</code>、<code>-</code> 或 <code>_</code>，可以插入水平分隔线，对应<span class="heti-skip"><span class="heti-spacing"> </span>HTML<span class="heti-spacing"> </span></span>的 <code>&lt;hr&gt;</code>：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span>
+<span class="normal"><a href="#__codelineno-15-2">2</a></span>
+<span class="normal"><a href="#__codelineno-15-3">3</a></span>
+<span class="normal"><a href="#__codelineno-15-4">4</a></span>
+<span class="normal"><a href="#__codelineno-15-5">5</a></span>
+<span class="normal"><a href="#__codelineno-15-6">6</a></span>
+<span class="normal"><a href="#__codelineno-15-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1"></a>***
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3"></a>* * *
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4"></a>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5"></a>_  __  _  __
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6"></a>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7"></a>----------------
+</span></code></pre></div></td></tr></table></div>
+<p>通常用的是单独一行的 <code>---</code>，并在其上下留空行。这里的空行很重要：因为 <code>---</code> 直接跟在普通文字下面，可能会触发前述<span class="heti-skip"><span class="heti-spacing"> </span>Setext<span class="heti-spacing"> </span></span>二级标题语法。</p>
+<hr/>
+<h3 id="_8">代码块：缩进与围栏</h3>
+<p>代码块用于保留原样的文字和缩进，转换为<span class="heti-skip"><span class="heti-spacing"> </span>HTML<span class="heti-spacing"> </span></span>时通常对应 <code>&lt;pre&gt;&lt;code&gt;...&lt;/code&gt;&lt;/pre&gt;</code>。<span>CommonMark<span class="heti-spacing"> </span></span>提供两种主要写法。</p>
+<p>第一种是缩进代码块，在普通段落后留一个空行，将代码整体缩进四个空格：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span>
+<span class="normal"><a href="#__codelineno-16-2">2</a></span>
+<span class="normal"><a href="#__codelineno-16-3">3</a></span>
+<span class="normal"><a href="#__codelineno-16-4">4</a></span>
+<span class="normal"><a href="#__codelineno-16-5">5</a></span>
+<span class="normal"><a href="#__codelineno-16-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1"></a>下面是一段 Python 程序：
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3"></a>    print("hello world")
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4"></a>    # another line
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5"></a>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6"></a>这里继续写正文。
+</span></code></pre></div></td></tr></table></div>
+<p>第二种是“围栏式代码块”（fenced code block<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：在首尾放置至少三个反引号 <code>```</code> 或波浪线 <code>~~~</code>。起始标记后还可以写语言名称，供支持语法高亮的工具识别：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-17-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-17-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-17-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-17-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-17-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-17-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-17-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-17-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-17-10">10</a></span>
+<span class="normal"><a href="#__codelineno-17-11">11</a></span>
+<span class="normal"><a href="#__codelineno-17-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="sb">```python</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"hello world"</span><span class="p">)</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3"></a><span class="sb">```</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4"></a>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5"></a><span class="sb">```c</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7"></a>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"hello world</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11"></a><span class="p">}</span>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12"></a><span class="sb">```</span>
+</span></code></pre></div></td></tr></table></div>
+<h3 id="_9">行内文字格式与转义</h3>
+<p>除了标题、段落和列表等结构，<span>Markdown<span class="heti-spacing"> </span></span>还支持对一段文字中的部分内容设置格式，例如加粗、斜体、行内代码和删除线。</p>
+<p><strong>加粗与斜体</strong></p>
+<p>在<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>中，可以使用星号 <code>*</code> 或下划线 <code>_</code> 来强调文字。将文字包围在一对星号或下划线之间，会显示为斜体；使用两对则会显示为粗体；使用三对可以同时得到粗体和斜体。</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1">1</a></span>
+<span class="normal"><a href="#__codelineno-18-2">2</a></span>
+<span class="normal"><a href="#__codelineno-18-3">3</a></span>
+<span class="normal"><a href="#__codelineno-18-4">4</a></span>
+<span class="normal"><a href="#__codelineno-18-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1"></a>*斜体*  _也是斜体_
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3"></a>**粗体**  __也是粗体__
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4"></a>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5"></a>***粗斜体***  ___也是粗斜体___
+</span></code></pre></div></td></tr></table></div>
+<p>上述三行的显示效果分别为：</p>
+<div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
+<p><em>斜体</em>　<em>也是斜体</em></p>
+<p><strong>粗体</strong>　<strong>也是粗体</strong></p>
+<p><em><strong>粗斜体</strong></em>　<em><strong>也是粗斜体</strong></em></p>
+</div>
+<p><strong>行内代码</strong></p>
+<p>介绍命令、文件名或程序中的变量时，可以使用行内代码格式。只需在文字两侧各添加一个反引号 <code>`</code>：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1">1</a></span>
+<span class="normal"><a href="#__codelineno-19-2">2</a></span>
+<span class="normal"><a href="#__codelineno-19-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1"></a>使用 `git status` 查看仓库状态。
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2"></a>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3"></a>将文件保存为 `README.md`。
+</span></code></pre></div></td></tr></table></div>
+<p>显示效果为：</p>
+<div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
+<p>使用 <code>git status</code> 查看仓库状态。</p>
+<p>将文件保存为 <code>README.md</code>。</p>
+</div>
+<p><strong>删除线</strong></p>
+<p>如果需要给文字添加删除线，可以在两侧分别使用两个波浪号 <code>~~</code>：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1"></a>~~这段文字已被删除~~
+</span></code></pre></div></td></tr></table></div>
+<p>显示效果为：</p>
+<div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
+<p><del>这段文字已被删除</del></p>
+</div>
+<p><strong>转义字符</strong></p>
+<p>前面介绍的星号、下划线和井号等符号，都可能被<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>解析器识别为特殊标记。那么，如果我们希望直接显示这些符号，该怎么办？</p>
+<p><span>Markdown<span class="heti-spacing"> </span></span>提供了反斜杠 <code>\</code> 作为转义字符。将它放在具有特殊含义的标点符号前面，就可以让该符号按照普通文字显示。例如：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-1">1</a></span>
+<span class="normal"><a href="#__codelineno-21-2">2</a></span>
+<span class="normal"><a href="#__codelineno-21-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1"></a>\*这段文字两侧会显示星号\*
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2"></a>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3"></a>\# 这里的井号是普通文字
+</span></code></pre></div></td></tr></table></div>
+<p>显示效果为：</p>
+<div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
+<p><span>*<span class="heti-spacing"> </span></span>这段文字两侧会显示星号<span><span class="heti-spacing"> </span>*</span></p>
+<p><span>#<span class="heti-spacing"> </span></span>这里的井号是普通文字</p>
+</div>
+<p>同样，如果需要显示反斜杠本身，可以输入 <code>\\</code>。</p>
+<h3 id="_10">图片与资源路径</h3>
+<p><span>Markdown<span class="heti-spacing"> </span></span>文件只记录图片的路径，不包含图片文件本身。插入图片前，需要先把图片放在本地或网络上，再用相应路径引用：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1">1</a></span>
+<span class="normal"><a href="#__codelineno-22-2">2</a></span>
+<span class="normal"><a href="#__codelineno-22-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1"></a>![<span class="nt">浙江大学 CC98</span>](<span class="na">graph/cc98.png</span>)
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2"></a>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3"></a>![](graph/yingtao.webp)
+</span></code></pre></div></td></tr></table></div>
+<p>图片就会直接显示出来：</p>
+<div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
+<p><img src="graph/cc98.png"/></p>
+<p><img src="graph/yingtao.webp"/></p>
+</div>
+<p>这里的 <code>graph/cc98.png</code> 是相对路径。本页位于 <code>docs/markdown/index.md</code>，图片位于相邻的 <code>docs/markdown/graph/cc98.png</code>。</p>
+<p><span>Markdown<span class="heti-spacing"> </span></span>的普通图片语法没有统一的宽度、高度控制方式。如果想要控制图片，只能手写<span><span class="heti-spacing"> </span>HTML</span>，使用 <code>&lt;img&gt;</code> 元素并设置样式：</p>
+<div class="language-html highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-23-1">1</a></span>
+<span class="normal"><a href="#__codelineno-23-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1"></a><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"graph/cc98.png"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"示例图"</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2"></a>     <span class="na">style</span><span class="o">=</span><span class="s">"display: block; width: 60%; margin: 0 auto;"</span><span class="p">&gt;</span>
+</span></code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><span>Markdown<span class="heti-spacing"> </span></span>源文件保存的是图片路径。 如果要将 <code>.md</code> 文件交给其他人，使用了相对路径的图片也需要一同提供，否则对面就看不到图片啦<span><span class="heti-spacing"> </span>~~</span></p>
+</div>
+<h3 id="_11">超链接</h3>
+<p>超链接使用 <code>[显示文字](链接地址)</code> 的形式：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-24-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1"></a>Markdown 的语法请见[CommonMark 规范](https://spec.commonmark.org/) ！
+</span></code></pre></div></td></tr></table></div>
+<p>样式如下：</p>
+<div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
+<p><span>Markdown<span class="heti-spacing"> </span></span>的语法请见<a href="https://spec.commonmark.org/"><span class="heti-skip"><span class="heti-spacing"> </span>CommonMark<span class="heti-spacing"> </span></span>规范</a>！</p>
+</div>
+<p>如果希望链接地址本身就是显示文字，可以直接在<span class="heti-skip"><span class="heti-spacing"> </span>URL<span class="heti-spacing"> </span></span>两端添加尖括号：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-25-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1"></a>&lt;https://spec.commonmark.org/&gt;
+</span></code></pre></div></td></tr></table></div>
+<h3 id="html">内联<span><span class="heti-spacing"> </span>HTML</span></h3>
+<p>鉴于我们想要的某些功能或许是<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>本身没有的，这时，我们可以直接在<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>源文件中插入<span><span class="heti-spacing"> </span>HTML</span>。比如，在普通段落中插入 <code>&lt;u&gt;</code> 实现下划线，或用 <code>&lt;img&gt;</code> 控制图片宽度、或者使用 <code>&lt;div align="center"&gt;</code> 将一段文字居中对齐，都属于这种用法。</p>
+<div class="language-html highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1">1</a></span>
+<span class="normal"><a href="#__codelineno-26-2">2</a></span>
+<span class="normal"><a href="#__codelineno-26-3">3</a></span>
+<span class="normal"><a href="#__codelineno-26-4">4</a></span>
+<span class="normal"><a href="#__codelineno-26-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>这是一段 HTML 文本。<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2"></a>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3"></a><span class="p">&lt;</span><span class="nt">div</span> <span class="na">align</span><span class="o">=</span><span class="s">"center"</span><span class="p">&gt;</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4"></a>  <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>居中显示的文字<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5"></a><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></code></pre></div></td></tr></table></div>
+<h2 id="_12">表格、脚注、任务、公式与图表</h2>
+<p><span>Markdown<span class="heti-spacing"> </span></span>中的表格、脚注、任务列表等属于扩展语法，但目前大多数平台都是支持这些的。</p>
+<h3 id="_13">表格</h3>
+<p>表格用英文竖线 <code>|</code> 分隔单元格。第一行是表头，第二行通过连字符和冒号指定每列的对齐方式：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1">1</a></span>
+<span class="normal"><a href="#__codelineno-27-2">2</a></span>
+<span class="normal"><a href="#__codelineno-27-3">3</a></span>
+<span class="normal"><a href="#__codelineno-27-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1"></a>| 项目 | 状态 | 分数 |
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2"></a>| :--- | :---: | ---: |
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3"></a>| 文档 | 完成 | 95 |
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4"></a>| 测试 | 进行中 | 80 |
+</span></code></pre></div></td></tr></table></div>
+<p>显示效果如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: center;">状态</th>
+<th style="text-align: right;">分数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">文档</td>
+<td style="text-align: center;">完成</td>
+<td style="text-align: right;">95</td>
+</tr>
+<tr>
+<td style="text-align: left;">测试</td>
+<td style="text-align: center;">进行中</td>
+<td style="text-align: right;">80</td>
+</tr>
+</tbody>
+</table>
+<p><code>---</code> 表示默认对齐，<code>:---</code> 表示左对齐，<code>:---:</code> 表示居中对齐，<code>---:</code> 表示右对齐。</p>
+<p>这种写法适合结构简单的表格。如果需要合并单元格这种比较复杂的操作，就只能手写<span class="heti-skip"><span class="heti-spacing"> </span>HTML<span class="heti-spacing"> </span></span><code>&lt;table&gt;</code>了；大家可以用<a href="https://www.tablesgenerator.com/"><span class="heti-skip"><span class="heti-spacing"> </span>Tables Generator<span class="heti-spacing"> </span></span></a>这个工具，它提供表格的可视化编辑，并能生成<span><span class="heti-spacing"> </span>Markdown</span>、<span>HTML<span class="heti-spacing"> </span></span>等格式的表格代码。</p>
+<h3 id="_14">脚注</h3>
+<p>脚注用于将补充解释、出处等内容放在正文之外。常见写法是用 <code>[^标识符]</code> 插入引用，再以 <code>[^标识符]: 内容</code> 定义脚注：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-28-1">1</a></span>
+<span class="normal"><a href="#__codelineno-28-2">2</a></span>
+<span class="normal"><a href="#__codelineno-28-3">3</a></span>
+<span class="normal"><a href="#__codelineno-28-4">4</a></span>
+<span class="normal"><a href="#__codelineno-28-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1"></a>[<span class="nl">^note</span>]: <span class="na">note content</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2"></a>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3"></a>footnote[^1] and note[^note]
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4"></a>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5"></a>[<span class="nl">^1</span>]: <span class="na">footnote content</span>
+</span></code></pre></div></td></tr></table></div>
+<p>脚注标识符用于建立正文与定义之间的对应关系，可以使用数字或单词。最终显示的序号根据正文中首次出现的顺序生成，与标识符本身的文字无关。定义可以写在正文附近，也可以集中放在文末。</p>
+<p style="text-align: center;"><img alt="脚注在页面上的显示效果" src="https://raw.githubusercontent.com/TonyCrane/PracticalSkillsTutorial/master/slides/src/lec3/footnote.png" style="max-width: 100%;"/></p>
+<p style="text-align: center;"><small>Credit: <a href="https://github.com/TonyCrane">TonyCrane</a></small></p>
+<h3 id="_15">任务列表</h3>
+<p>任务列表在普通列表项开头添加方括号，<code>[ ]</code> 表示未完成，<code>[x]</code> 表示完成：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-29-1">1</a></span>
+<span class="normal"><a href="#__codelineno-29-2">2</a></span>
+<span class="normal"><a href="#__codelineno-29-3">3</a></span>
+<span class="normal"><a href="#__codelineno-29-4">4</a></span>
+<span class="normal"><a href="#__codelineno-29-5">5</a></span>
+<span class="normal"><a href="#__codelineno-29-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1"></a><span class="k">- [ ]</span> task 1 - TODO
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2"></a><span class="k">- [x]</span> task 2 - DONE
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3"></a><span class="k">- [ ]</span> task 3 - TODO
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4"></a><span class="w">    </span><span class="k">- [ ]</span> task 3.1 - TODO
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5"></a><span class="w">    </span><span class="k">- [x]</span> task 3.2 - DONE
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6"></a><span class="k">-</span><span class="w"> </span>comment
+</span></code></pre></div></td></tr></table></div>
+<p style="text-align: center;"><img alt="任务列表及其复选框效果" src="https://raw.githubusercontent.com/TonyCrane/PracticalSkillsTutorial/master/slides/src/lec3/tasklist.png" style="max-width: 100%;"/></p>
+<p style="text-align: center;"><small>Credit: <a href="https://github.com/TonyCrane">TonyCrane</a></small></p>
+<p>任务列表能够与普通列表及嵌套列表混合使用。在<span class="heti-skip"><span class="heti-spacing"> </span>Github<span class="heti-spacing"> </span></span>里，任务列表往往用于在<span><span class="heti-spacing"> </span>README</span>、<span>Issue<span class="heti-spacing"> </span></span>或<span class="heti-skip"><span class="heti-spacing"> </span>Pull Request<span class="heti-spacing"> </span></span>中维护待办事项。</p>
+<h3 id="latexmathjax-katex">数学公式：LaTeX、<span>MathJax<span class="heti-spacing"> </span></span>与<span><span class="heti-spacing"> </span>KaTeX</span></h3>
+<p>我们在技术写作时经常遇到需要数学公式的情况。<span>Markdown<span class="heti-spacing"> </span></span>的基础语法没有定义数学排版规则，但很多渲染器会借助额外的工具显示公式。网页中常见的两个渲染库是<a href="https://www.mathjax.org/"><span class="heti-skip"><span class="heti-spacing"> </span>MathJax<span class="heti-spacing"> </span></span></a>和<a href="https://katex.org/"><span><span class="heti-spacing"> </span>KaTeX</span></a>，它们支持用<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\LaTeX\)</span><span class="heti-spacing"> </span></span>数学语法描述公式。所谓<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\LaTeX\)</span><span class="heti-spacing"> </span></span>是一个强大的排版系统，特别适用于包含复杂数学公式的文档。</p>
+<p style="text-align: center;"><img alt="数学公式在 Markdown 环境中的显示示例" src="https://raw.githubusercontent.com/TonyCrane/PracticalSkillsTutorial/master/slides/src/lec3/math.png" style="max-width: 100%;"/></p>
+<p style="text-align: center;"><small>Credit: <a href="https://github.com/TonyCrane">TonyCrane</a></small></p>
+<p>如上图所示，这一过程可以理解为两个环节：<span>Markdown<span class="heti-spacing"> </span></span>解析器负责文档的标题与段落等结构，公式渲染器负责识别并显示数学表达式。</p>
+<p>在<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>中最常见的输入公式的方式，是用单个美元符号 <code>$</code> 包裹行内公式，用两个美元符号 <code>$$</code> 包裹独立成行的公式：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-30-1">1</a></span>
+<span class="normal"><a href="#__codelineno-30-2">2</a></span>
+<span class="normal"><a href="#__codelineno-30-3">3</a></span>
+<span class="normal"><a href="#__codelineno-30-4">4</a></span>
+<span class="normal"><a href="#__codelineno-30-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1"></a>对于实数 $a,b$，有 $a^2+b^2\ge 2ab$。
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2"></a>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3"></a>$$
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4"></a>\sum_{k=1}^{n} k = \frac{n(n+1)}{2}.
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5"></a>$$
+</span></code></pre></div></td></tr></table></div>
+<div style="border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin: 16px 0;">
+<p>对于实数<span><span class="heti-spacing"> </span><span class="arithmatex">\(a,b\)</span></span>，有<span><span class="heti-spacing"> </span><span class="arithmatex">\(a^2+b^2\ge 2ab\)</span></span>。</p>
+<div class="arithmatex">\[
+\sum_{k=1}^{n} k = \frac{n(n+1)}{2}.
+\]</div>
+</div>
+<p><span><span class="arithmatex">\(\LaTeX\)</span><span class="heti-spacing"> </span></span>数学公式的基本语法结构有：</p>
+<ul>
+<li><em>命令</em>：以反斜杠 <code>\</code> 开头，如<span><span class="heti-spacing"> </span>\alpha</span>、\sum</li>
+<li><em>参数</em>：部分命令后面可以增加参数，必选参数用花括号 <code>{}</code> 包围、可选参数用 <code>[]</code> 包围，如<ul>
+<li><code>\frac{a}{b}</code> 代表向 <code>\frac</code> 命令（代表分式）传入两个参数：字母 <code>a</code> 和字母 <code>b</code>， 渲染结果为<span><span class="heti-spacing"> </span><span class="arithmatex">\(\frac{a}{b}\)</span></span>。</li>
+<li><code>\sqrt{5}</code> → <span class="arithmatex">\(\sqrt{5}\)</span>；<code>\sqrt[3]{5}</code> → <span class="arithmatex">\(\sqrt[3]{5}\)</span>。</li>
+</ul>
+</li>
+<li><em>环境</em>：用 <code>\begin{环境名}</code> 开始、<code>\end{环境名}</code> 结束，中间的内容整体套用某种规则。例如 <code>aligned</code> 环境，它的作用是：罗列多行公式（用双反斜杠 <code>\\</code> 换行<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、并对每行公式按照 <code>&amp;</code> 符号的位置进行对齐。如下例：
+  <div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-31-1">1</a></span>
+<span class="normal"><a href="#__codelineno-31-2">2</a></span>
+<span class="normal"><a href="#__codelineno-31-3">3</a></span>
+<span class="normal"><a href="#__codelineno-31-4">4</a></span>
+<span class="normal"><a href="#__codelineno-31-5">5</a></span>
+<span class="normal"><a href="#__codelineno-31-6">6</a></span>
+<span class="normal"><a href="#__codelineno-31-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1"></a>\begin{aligned}
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2"></a>  P(|X|\ge \epsilon) &amp; =\int_{|x|\ge\epsilon}\mathrm{d}F(x)\\
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3"></a>      &amp;=\frac{1+\epsilon}{\epsilon}\int_{|x|\ge\epsilon}\frac{\epsilon}{1+\epsilon}\mathrm{d}F(x)\\
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4"></a>      &amp;\le\frac{1+\epsilon}{\epsilon}\int_{|x|\ge\epsilon}\frac{|x|}{1+|x|}\mathrm{d}F(x)\\
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5"></a>      &amp;\le\frac{1+\epsilon}{\epsilon}\int_{\mathbb R}\frac{|x|}{1+|x|}\mathrm{d}F(x)\\
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6"></a>      &amp;=\frac{1+\epsilon}{\epsilon}\mathbb{E}\left[\frac{|X|}{1+|X|}\right]
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7"></a>\end{aligned}
+</span></code></pre></div></td></tr></table></div></li>
+</ul>
+<div class="arithmatex">\[
+\begin{aligned}
+  P(|X|\ge \epsilon) &amp; =\int_{|x|\ge\epsilon}\mathrm{d}F(x)\\
+      &amp;=\frac{1+\epsilon}{\epsilon}\int_{|x|\ge\epsilon}\frac{\epsilon}{1+\epsilon}\mathrm{d}F(x)\\
+      &amp;\leq\frac{1+\epsilon}{\epsilon}\int_{|x|\ge\epsilon}\frac{|x|}{1+|x|}\mathrm{d}F(x)\\
+      &amp;\leq\frac{1+\epsilon}{\epsilon}\int_{\mathbb R}\frac{|x|}{1+|x|}\mathrm{d}F(x)\\
+      &amp;=\frac{1+\epsilon}{\epsilon}\mathbb{E}\left[\frac{|X|}{1+|X|}\right]
+\end{aligned}
+\]</div>
+<p>如下是常见的一些<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\LaTeX\)</span><span class="heti-spacing"> </span></span>公式的例子，</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>显示效果</th>
+<th><span>LaTeX<span class="heti-spacing"> </span></span>代码</th>
+<th>类型</th>
+<th>显示效果</th>
+<th><span>LaTeX<span class="heti-spacing"> </span></span>代码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上标</td>
+<td><span class="arithmatex">\(x^2\)</span></td>
+<td><code>x^2</code></td>
+<td>下标</td>
+<td><span class="arithmatex">\(a_n\)</span></td>
+<td><code>a_n</code></td>
+</tr>
+<tr>
+<td>分数</td>
+<td><span class="arithmatex">\(\displaystyle\frac{a}{b}\)</span></td>
+<td><code>\frac{a}{b}</code></td>
+<td>根式</td>
+<td><span class="arithmatex">\(\sqrt[n]{x}\)</span></td>
+<td><code>\sqrt[n]{x}</code></td>
+</tr>
+<tr>
+<td>求和</td>
+<td><span class="arithmatex">\(\displaystyle\sum_{i=1}^n i\)</span></td>
+<td><code>\sum_{i=1}^n i</code></td>
+<td>求积</td>
+<td><span class="arithmatex">\(\displaystyle\prod_{i=1}^n a_i\)</span></td>
+<td><code>\prod_{i=1}^n a_i</code></td>
+</tr>
+<tr>
+<td>极限</td>
+<td><span class="arithmatex">\(\displaystyle\lim_{x\to 0}f(x)\)</span></td>
+<td><code>\lim_{x\to 0}f(x)</code></td>
+<td>无穷大</td>
+<td><span class="arithmatex">\(\infty\)</span></td>
+<td><code>\infty</code></td>
+</tr>
+<tr>
+<td>导数</td>
+<td><span class="arithmatex">\(\displaystyle\frac{\mathrm{d}y}{\mathrm{d}x}\)</span></td>
+<td><code>\frac{\mathrm{d}y}{\mathrm{d}x}</code></td>
+<td>偏导数</td>
+<td><span class="arithmatex">\(\displaystyle\frac{\partial f}{\partial x}\)</span></td>
+<td><code>\frac{\partial f}{\partial x}</code></td>
+</tr>
+<tr>
+<td>不定积分</td>
+<td><span class="arithmatex">\(\displaystyle\int f(x)\mathrm{d}x\)</span></td>
+<td><code>\int f(x)\mathrm{d}x</code></td>
+<td>定积分</td>
+<td><span class="arithmatex">\(\displaystyle\int_a^b f(x)\mathrm{d}x\)</span></td>
+<td><code>\int_a^b f(x)\mathrm{d}x</code></td>
+</tr>
+<tr>
+<td>二重积分</td>
+<td><span class="arithmatex">\(\displaystyle\iint_D f(x,y)\mathrm{d}x\mathrm{d}y\)</span></td>
+<td><code>\iint_D f(x,y)\mathrm{d}x\mathrm{d}y</code></td>
+<td>围道积分</td>
+<td><span class="arithmatex">\(\displaystyle\oint_C f(z)\mathrm{d}z\)</span></td>
+<td><code>\oint_C f(z)\mathrm{d}z</code></td>
+</tr>
+<tr>
+<td>希腊字母</td>
+<td><span class="arithmatex">\(\alpha,\beta,\gamma,\theta\)</span></td>
+<td><code>\alpha,\beta,\gamma,\theta</code></td>
+<td>数学字体</td>
+<td><span class="arithmatex">\(\mathbb{R},\mathcal{F}\)</span></td>
+<td><code>\mathbb{R},\mathcal{F}</code></td>
+</tr>
+<tr>
+<td>向量</td>
+<td><span class="arithmatex">\(\boldsymbol{x}\)</span></td>
+<td><code>\boldsymbol{x}</code></td>
+<td>梯度</td>
+<td><span class="arithmatex">\(\nabla f(x)\)</span></td>
+<td><code>\nabla f(x)</code></td>
+</tr>
+<tr>
+<td>绝对值</td>
+<td><span class="arithmatex">\(\lvert x\rvert\)</span></td>
+<td><code>\lvert x\rvert</code>  或 <code>|x|</code></td>
+<td>范数</td>
+<td><span class="arithmatex">\(\lVert x\rVert_2\)</span></td>
+<td><code>\lVert x\rVert_2</code>   或 <code>\|x\|_2</code></td>
+</tr>
+<tr>
+<td>内积</td>
+<td><span class="arithmatex">\(\langle x,y\rangle\)</span></td>
+<td><code>\langle x,y\rangle</code></td>
+<td>集合关系</td>
+<td><span class="arithmatex">\(A\subset B\)</span></td>
+<td><code>A\subset B</code></td>
+</tr>
+<tr>
+<td>组合数</td>
+<td><span class="arithmatex">\(\displaystyle\binom{n}{k}\)</span></td>
+<td><code>\binom{n}{k}</code>  或 <code>n \choose k</code></td>
+<td>不等式</td>
+<td><span class="arithmatex">\(a\leq b\)</span></td>
+<td><code>a\leq b</code></td>
+</tr>
+<tr>
+<td>矩阵</td>
+<td><span class="arithmatex">\(\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\)</span></td>
+<td><code>\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}</code></td>
+<td>分段函数</td>
+<td><span class="arithmatex">\(\begin{cases}x,&amp;x\geq0\\-x,&amp;x&lt;0\end{cases}\)</span></td>
+<td><code>\begin{cases}x,&amp;x\geq0\\-x,&amp;x&lt;0\end{cases}</code></td>
+</tr>
+</tbody>
+</table>
+<p>更多请参考：</p>
+<ul>
+<li><a href="https://math.meta.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference">MathJax basic tutorial and quick reference</a> ；中文版本：<a href="https://freeopen.github.io/blog/mathjax/"><span>Markdown<span class="heti-spacing"> </span></span>数学公式指导手册</a>。</li>
+<li><a href="https://www.latexlive.com/">在线<span class="heti-skip"><span class="heti-spacing"> </span>latex<span class="heti-spacing"> </span></span>公式编辑器</a></li>
+</ul>
+<h3 id="mermaid">Mermaid：用文字描述图表</h3>
+<p><a href="https://mermaid.js.org/"><span>Mermaid<span class="heti-spacing"> </span></span></a>可以用简短文本生成多种图表，包括：</p>
+<ul>
+<li>流程图（Flowcharts<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：用于表示流程或过程中的步骤。</li>
+<li>序列图（Sequence Diagrams<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：用于表示对象之间的交互。</li>
+<li>甘特图（Gantt Charts<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：用于项目管理和时间规划。</li>
+<li>类图（Class Diagrams<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：用于表示类及其关系。</li>
+<li>状态图（State Diagrams<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：用于描述系统状态及其转换。</li>
+<li>饼图（Pie Charts<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：用于展示数据的比例关系。</li>
+<li>实体关系图（Entity Relationship Diagrams, ERDs<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：用于表示数据库的实体及其关系。</li>
+</ul>
+<p>详见<span class="heti-skip"><span class="heti-spacing"> </span>Mermaid<span class="heti-spacing"> </span></span>的<a href="https://mermaid.js.org/intro/">官方文档</a>。渲染器从代码块中读取<span class="heti-skip"><span class="heti-spacing"> </span>Mermaid<span class="heti-spacing"> </span></span>的语法，再生成图形。</p>
+<p style="text-align: center;"><img alt="Mermaid 图表的显示示例" src="https://raw.githubusercontent.com/TonyCrane/PracticalSkillsTutorial/master/slides/src/lec3/mermaid.png" style="max-width: 100%;"/></p>
+<p style="text-align: center;"><small>Credit: <a href="https://github.com/TonyCrane">TonyCrane</a></small></p>
+<p>一个简单的例子如下：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-32-1">1</a></span>
+<span class="normal"><a href="#__codelineno-32-2">2</a></span>
+<span class="normal"><a href="#__codelineno-32-3">3</a></span>
+<span class="normal"><a href="#__codelineno-32-4">4</a></span>
+<span class="normal"><a href="#__codelineno-32-5">5</a></span>
+<span class="normal"><a href="#__codelineno-32-6">6</a></span>
+<span class="normal"><a href="#__codelineno-32-7">7</a></span>
+<span class="normal"><a href="#__codelineno-32-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1"></a><span class="sb">```mermaid</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2"></a><span class="s">graph TD</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3"></a><span class="s">    A[开始] --&gt; B{判断}</span>
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4"></a><span class="s">    B --&gt; C[是]</span>
+</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5"></a><span class="s">    B --&gt; D[否]</span>
+</span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6"></a><span class="s">    C --&gt; E[结束]</span>
+</span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7"></a><span class="s">    D --&gt; E</span>
+</span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8"></a><span class="sb">```</span>
+</span></code></pre></div></td></tr></table></div>
+<p>其中，<code>graph TD</code> 指定从上到下的流程图布局，后续每行描述节点与连接关系。上面的代码会显示为：</p>
+<pre class="mermaid"><code>graph TD
+    A[开始] --&gt; B{判断}
+    B --&gt; C[是]
+    B --&gt; D[否]
+    C --&gt; E[结束]
+    D --&gt; E</code></pre>
+<p><a id="md_tools"></a></p>
+<h2 id="_16">选择编辑器与解析工具</h2>
+<p><span>Markdown<span class="heti-spacing"> </span></span>文件以纯文本形式保存，需要经过解析才能显示出相应的排版效果。下面介绍几种常用的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>编辑器和解析工具。</p>
+<p>首先，如果你已经在使用<span class="heti-skip"><span class="heti-spacing"> </span>Visual Studio Code<span class="heti-spacing"> </span></span>编写代码，那么可以直接用<span class="heti-skip"><span class="heti-spacing"> </span>VSC<span class="heti-spacing"> </span></span>来编辑和预览<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件，不需要安装任何扩展插件。在<span class="heti-skip"><span class="heti-spacing"> </span>VSC<span class="heti-spacing"> </span></span>打开<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>时，我们可以同时显示源文件与预览页面；编辑某处内容时，预览随之更新，并能同步定位相应位置。这都是非常方便的。此外，<span>VS Code<span class="heti-spacing"> </span></span>内置的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>功能包括语法高亮、标题大纲、链接与图片路径补全，以及编辑器和预览窗口之间的滚动同步。详见：<a href="https://code.visualstudio.com/docs/languages/markdown">Markdown and Visual Studio Code</a>。</p>
+<div align="center">
+<video autoplay="" controls="" data-dm-vid="dc5df469-918b-4028-95a7-815ee285e6e4" loop="" muted="" src="https://code.visualstudio.com/assets/docs/languages/Markdown/preview-scroll-sync.mp4" title="Video showing Markdown Preview editor selection scroll sync."></video>
+</div>
+<p>同时，我们十分推荐在<span class="heti-skip"><span class="heti-spacing"> </span>VSC<span class="heti-spacing"> </span></span>中安装<a href="https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced"><span><span class="heti-spacing"> </span>Markdown Preview Enhanced</span>（MPE）</a> 插件。<span>MPE<span class="heti-spacing"> </span></span>的功能还包括数学公式、Mermaid、WaveDrom、流程图等图表支持，以及目录（TOC）和提示框（admonition）等功能，还支持<span class="heti-skip"><span class="heti-spacing"> </span>CriticMarkup<span class="heti-spacing"> </span></span>与代码块执行（Code Chunk）等扩展。它能够导出<span><span class="heti-spacing"> </span>HTML</span>、PDF、<span>PNG<span class="heti-spacing"> </span></span>等格式，还支持自定义<span class="heti-skip"><span class="heti-spacing"> </span>CSS<span class="heti-spacing"> </span></span>主题与<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>解析器扩展。该插件的说明和配置详见<a href="https://shd101wyy.github.io/markdown-preview-enhanced/#/">官方文档</a>。</p>
+<p style="text-align: center;"><img alt="MPE 示意图" src="https://user-images.githubusercontent.com/1908863/28495106-30b3b15e-6f09-11e7-8eb6-ca4ca001ab15.png" style="max-width: 100%;"/></p>
+<p>下面是一些其它的解析器：</p>
+<ul>
+<li><a href="https://github.com/markdown-it/markdown-it"><span>markdown-it<span class="heti-spacing"> </span></span></a>是基于<span class="heti-skip"><span class="heti-spacing"> </span>JavaScript<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>解析器，能够按照<span class="heti-skip"><span class="heti-spacing"> </span>CommonMark<span class="heti-spacing"> </span></span>的规则处理<span><span class="heti-spacing"> </span>Markdown</span>，并支持插件扩展。<a href="https://github.com/executablebooks/markdown-it-py"><span>markdown-it-py<span class="heti-spacing"> </span></span></a>是<span class="heti-skip"><span class="heti-spacing"> </span>Python<span class="heti-spacing"> </span></span>实现，带有命令行使用方式。对<span class="heti-skip"><span class="heti-spacing"> </span>HTML<span class="heti-spacing"> </span></span>有一定了解时，直接对照源码与输出的<span><span class="heti-spacing"> </span>HTML</span>，有助于理解标题、列表和段落究竟转换成了什么。</li>
+<li><a href="https://github.com/Python-Markdown/markdown/"><span>Python-Markdown<span class="heti-spacing"> </span></span></a>是另一种<span class="heti-skip"><span class="heti-spacing"> </span>Python<span class="heti-spacing"> </span></span>解析器，拥有大量扩展，<span>MkDocs<span class="heti-spacing"> </span></span>就使用它来处理文档内容。</li>
+<li><a href="https://pandoc.org/"><span>Pandoc<span class="heti-spacing"> </span></span></a>面向文档格式转换。它能在<span><span class="heti-spacing"> </span>Markdown</span>、HTML、LaTeX、<span>DOCX<span class="heti-spacing"> </span></span>等多种格式之间进行转换，并提供自己的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>语法规范。</li>
+</ul>
+<p>最后，如果我们希望在写作时直接看到接近最终页面的效果，也可以使用“所见即所得”式的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>编辑器。</p>
+<ul>
+<li><a href="https://github.com/marktext/marktext"><span>Mark Text<span class="heti-spacing"> </span></span></a>是开源的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>编辑器，提供较直观的编辑界面。</li>
+<li><a href="https://obsidian.md/"><span>Obsidian<span class="heti-spacing"> </span></span></a>是以笔记组织与知识管理为重点的软件，也支持<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>编写和预览。</li>
+<li><a href="https://typora.io/"><span>Typora<span class="heti-spacing"> </span></span></a>是另一款使用广泛的编辑器，当前为闭源付费软件。</li>
+</ul>
+<h2 id="markdown_4"><span>Markdown<span class="heti-spacing"> </span></span>的其他实际应用</h2>
+<p>前面介绍了<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>的语法，以及如何使用编辑器编写和预览文档。实际上，<span>Markdown<span class="heti-spacing"> </span></span>还可以用于制作个人博客、技术文档网站、在线书籍，甚至演示文稿。</p>
+<p>以技术笔记为例，我们可以将不同主题的笔记分别保存为 <code>git.md</code>、<code>python.md</code>、<code>linux.md</code> 等文件，再使用专门的工具将它们组织成一个网站。这些工具能够自动生成网页、添加导航栏和搜索功能，并为所有页面应用统一的排版样式。这样一来，编写网站内容时仍然只需要编辑<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件，网页的生成与排版则交给工具完成。</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>很多学长学姐的个人笔记网站都是用这种技术实现的。
+Isshiki修前辈曾经汇总过 ZJU-CS 由个人维护的个人笔记网站/博客网站： 见<a href="https://isshikihugh.github.io/zju-cs-asio/">https://isshikihugh.github.io/zju-cs-asio/</a>。</p>
+</div>
+<p>下面介绍几种常用的工具，以及如何使用它们将<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文档发布为不同形式的内容。</p>
+<h3 id="mkdocs">MkDocs：搭建文档网站</h3>
+<p><a href="https://www.mkdocs.org/"><span>MkDocs<span class="heti-spacing"> </span></span></a>是一个基于<span class="heti-skip"><span class="heti-spacing"> </span>Python<span class="heti-spacing"> </span></span>的静态网站生成工具，可以将多个<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件组织成具有目录、导航和搜索功能的网站。个人知识库、项目文档和技术笔记都可以使用<span class="heti-skip"><span class="heti-spacing"> </span>MkDocs<span class="heti-spacing"> </span></span>搭建。</p>
+<p>例如，我们希望建立一个网站，用来整理自己学习<span><span class="heti-spacing"> </span>Git</span>、<span>Python<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>时写下的笔记。首先需要安装<span><span class="heti-spacing"> </span>Python</span>，然后在终端中执行：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-33-1">1</a></span>
+<span class="normal"><a href="#__codelineno-33-2">2</a></span>
+<span class="normal"><a href="#__codelineno-33-3">3</a></span>
+<span class="normal"><a href="#__codelineno-33-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1"></a>python -m pip install mkdocs
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2"></a>mkdocs new my-notes
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3"></a>cd my-notes
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4"></a>mkdocs serve  -a 127.0.0.1:8001
+</span></code></pre></div></td></tr></table></div>
+<p>这里，<code>mkdocs new my-notes</code> 会创建一个名为 <code>my-notes</code> 的项目目录。进入目录后，执行 <code>mkdocs serve -a 127.0.0.1:8001</code>，<span>MkDocs<span class="heti-spacing"> </span></span>就会启动本地预览服务，我们可以通过浏览器访问 <code>http://127.0.0.1:8001/</code> 查看网站。</p>
+<p>此外，<span>MkDocs<span class="heti-spacing"> </span></span>还会监测文件的变化。修改<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件并保存后，网页就会自动更新，因此可以一边写作，一边在浏览器中查看效果。</p>
+<p>我们举一个简单的例子，新建项目的目录结构如下：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-34-1">1</a></span>
+<span class="normal"><a href="#__codelineno-34-2">2</a></span>
+<span class="normal"><a href="#__codelineno-34-3">3</a></span>
+<span class="normal"><a href="#__codelineno-34-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1"></a>my-notes/
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2"></a>├── docs/
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3"></a>│   └── index.md
+</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4"></a>└── mkdocs.yml
+</span></code></pre></div></td></tr></table></div>
+<p>其中，<code>docs/</code> 用来存放网站的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件，<code>index.md</code> 是网站的首页；<code>mkdocs.yml</code> 是网站的配置文件，用来设置网站名称、页面导航和主题等信息。</p>
+<p>假设我们在 <code>docs/</code> 中继续添加 <code>git.md</code> 和 <code>markdown.md</code> 两篇笔记，目录就会变成：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-35-1">1</a></span>
+<span class="normal"><a href="#__codelineno-35-2">2</a></span>
+<span class="normal"><a href="#__codelineno-35-3">3</a></span>
+<span class="normal"><a href="#__codelineno-35-4">4</a></span>
+<span class="normal"><a href="#__codelineno-35-5">5</a></span>
+<span class="normal"><a href="#__codelineno-35-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1"></a>my-notes/
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2"></a>├── docs/
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3"></a>│   ├── index.md
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4"></a>│   ├── git.md
+</span><span id="__span-35-5"><a id="__codelineno-35-5" name="__codelineno-35-5"></a>│   └── markdown.md
+</span><span id="__span-35-6"><a id="__codelineno-35-6" name="__codelineno-35-6"></a>└── mkdocs.yml
+</span></code></pre></div></td></tr></table></div>
+<p>接下来，打开 <code>mkdocs.yml</code>，写入以下内容：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-36-1">1</a></span>
+<span class="normal"><a href="#__codelineno-36-2">2</a></span>
+<span class="normal"><a href="#__codelineno-36-3">3</a></span>
+<span class="normal"><a href="#__codelineno-36-4">4</a></span>
+<span class="normal"><a href="#__codelineno-36-5">5</a></span>
+<span class="normal"><a href="#__codelineno-36-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1"></a>site_name: 我的技术笔记
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2"></a>
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3"></a>nav:
+</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4"></a>  - 首页: index.md
+</span><span id="__span-36-5"><a id="__codelineno-36-5" name="__codelineno-36-5"></a>  - Git: git.md
+</span><span id="__span-36-6"><a id="__codelineno-36-6" name="__codelineno-36-6"></a>  - Markdown: markdown.md
+</span></code></pre></div></td></tr></table></div>
+<p>这里的 <code>site_name</code> 指定网站名称，<code>nav</code> 则指定导航栏中各个页面的名称和顺序。保存配置文件后，刷新浏览器，就可以看到包含“首页”“Git”“Markdown”三个入口的网站。</p>
+<p><strong>修改网站主题</strong></p>
+<p><span>MkDocs<span class="heti-spacing"> </span></span>支持通过主题改变整个网站的外观。其中，<a href="https://squidfunk.github.io/mkdocs-material/"><span>Material for MkDocs<span class="heti-spacing"> </span></span></a>是一个功能丰富的主题，提供侧边栏导航、全文搜索、代码高亮、深色模式等功能。</p>
+<p>可以通过<span class="heti-skip"><span class="heti-spacing"> </span>pip<span class="heti-spacing"> </span></span>安装：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-37-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1"></a>python -m pip install mkdocs-material
+</span></code></pre></div></td></tr></table></div>
+<p>然后在 <code>mkdocs.yml</code> 中添加：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-38-1">1</a></span>
+<span class="normal"><a href="#__codelineno-38-2">2</a></span>
+<span class="normal"><a href="#__codelineno-38-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1"></a>theme:
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2"></a>  name: material
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3"></a>  language: zh
+</span></code></pre></div></td></tr></table></div>
+<p>重新运行 <code>mkdocs serve</code> 后，网站就会使用<span class="heti-skip"><span class="heti-spacing"> </span>Material<span class="heti-spacing"> </span></span>主题。导航栏的位置、页面宽度、配色和代码块样式等，都可以继续通过配置文件调整。</p>
+<p><span>MkDocs<span class="heti-spacing"> </span></span>使用<span class="heti-skip"><span class="heti-spacing"> </span>Python-Markdown<span class="heti-spacing"> </span></span>解析<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件，还可以在 <code>mkdocs.yml</code> 中通过 <code>markdown_extensions</code> 启用额外的语法功能。例如：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-39-1">1</a></span>
+<span class="normal"><a href="#__codelineno-39-2">2</a></span>
+<span class="normal"><a href="#__codelineno-39-3">3</a></span>
+<span class="normal"><a href="#__codelineno-39-4">4</a></span>
+<span class="normal"><a href="#__codelineno-39-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1"></a>markdown_extensions:
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2"></a>  - tables
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3"></a>  - footnotes
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4"></a>  - admonition
+</span><span id="__span-39-5"><a id="__codelineno-39-5" name="__codelineno-39-5"></a>  - pymdownx.superfences
+</span></code></pre></div></td></tr></table></div>
+<p>这里分别启用了表格、脚注、提示框和增强型代码块等功能。本文开头使用的 <code>!!! note</code> 提示框，就可以通过 <code>admonition</code> 扩展实现。<span>Material<span class="heti-spacing"> </span></span>还支持数学公式、<span>Mermaid<span class="heti-spacing"> </span></span>图表等内容，具体配置可以参考其<a href="https://squidfunk.github.io/mkdocs-material/">官方文档</a><span><span class="heti-spacing"> </span>.</span></p>
+<p><strong>生成并发布网站</strong></p>
+<p>网站编辑完成后，可以执行：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-40-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1"></a>mkdocs build
+</span></code></pre></div></td></tr></table></div>
+<p><span>MkDocs<span class="heti-spacing"> </span></span>会将 <code>docs/</code> 中的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件转换为<span><span class="heti-spacing"> </span>HTML</span>，并将生成的页面、CSS、<span>JavaScript<span class="heti-spacing"> </span></span>和其他资源保存到 <code>site/</code> 目录。这个目录中的文件可以直接部署到支持静态网站托管的平台上。</p>
+<p>如果使用<span class="heti-skip"><span class="heti-spacing"> </span>GitHub<span class="heti-spacing"> </span></span>管理网站源码，还可以通过<span class="heti-skip"><span class="heti-spacing"> </span>GitHub Pages<span class="heti-spacing"> </span></span>发布。例如我们在<a href="../git/github/#github_pages"><span class="heti-skip"><span class="heti-spacing"> </span>GitHub<span class="heti-spacing"> </span></span>的自动化与网页发布功能</a> 就曾简单提到过。将<span class="heti-skip"><span class="heti-spacing"> </span>MkDocs<span class="heti-spacing"> </span></span>项目提交并推送到<span class="heti-skip"><span class="heti-spacing"> </span>GitHub<span class="heti-spacing"> </span></span>仓库后，在项目目录中执行：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-41-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1"></a>mkdocs gh-deploy
+</span></code></pre></div></td></tr></table></div>
+<p><span>MkDocs<span class="heti-spacing"> </span></span>会构建网站，并将生成的文件推送到仓库的 <code>gh-pages</code> 分支。完成<span class="heti-skip"><span class="heti-spacing"> </span>GitHub Pages<span class="heti-spacing"> </span></span>的相应设置后，就可以通过公开网址访问自己的文档网站。</p>
+<p>进一步的使用方法可以参考<a href="https://www.mkdocs.org/"><span class="heti-skip"><span class="heti-spacing"> </span>MkDocs<span class="heti-spacing"> </span></span>官方文档</a>和<a href="https://squidfunk.github.io/mkdocs-material/"><span class="heti-skip"><span class="heti-spacing"> </span>Material for MkDocs<span class="heti-spacing"> </span></span>文档</a>。</p>
+<p>除了<span><span class="heti-spacing"> </span>MkDocs</span>，<a href="https://docsify.js.org/#/"><span>Docsify<span class="heti-spacing"> </span></span></a>也可以用于搭建文档网站。<span>Docsify<span class="heti-spacing"> </span></span>通过浏览器中的<span class="heti-skip"><span class="heti-spacing"> </span>JavaScript<span class="heti-spacing"> </span></span>加载和解析<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件，支持导航栏、侧边栏和主题等功能。它可以直接使用<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件组织文档内容，适合制作轻量的文档网站。</p>
+<h3 id="hexo-markdown">Hexo：用<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>编写个人博客</h3>
+<p>如果希望建立一个长期更新的个人博客，可以使用<a href="https://hexo.io/zh-cn/"><span><span class="heti-spacing"> </span>Hexo</span></a>。</p>
+<p><span>Hexo<span class="heti-spacing"> </span></span>是一个基于<span class="heti-skip"><span class="heti-spacing"> </span>Node.js<span class="heti-spacing"> </span></span>的静态博客生成工具。它提供了文章管理、分类、标签、主题和插件等功能，可以将<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文章生成为具有完整排版和导航的网站。例如，<a href="https://blog.tonycrane.cc/"><span>TonyCrane<span class="heti-spacing"> </span></span>的博客</a> 就是一个使用<span class="heti-skip"><span class="heti-spacing"> </span>Hexo<span class="heti-spacing"> </span></span>搭建的个人网站。</p>
+<p>安装<span class="heti-skip"><span class="heti-spacing"> </span>Node.js<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span>npm<span class="heti-spacing"> </span></span>后，可以在终端中执行：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-42-1">1</a></span>
+<span class="normal"><a href="#__codelineno-42-2">2</a></span>
+<span class="normal"><a href="#__codelineno-42-3">3</a></span>
+<span class="normal"><a href="#__codelineno-42-4">4</a></span>
+<span class="normal"><a href="#__codelineno-42-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1"></a>npm install -g hexo-cli
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2"></a>hexo init blog
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3"></a>cd blog
+</span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4"></a>npm install
+</span><span id="__span-42-5"><a id="__codelineno-42-5" name="__codelineno-42-5"></a>hexo s
+</span></code></pre></div></td></tr></table></div>
+<p>第一条命令安装<span class="heti-skip"><span class="heti-spacing"> </span>Hexo<span class="heti-spacing"> </span></span>的命令行工具。<code>hexo init blog</code> 创建一个名为 <code>blog</code> 的博客项目，随后使用 <code>npm install</code> 安装项目依赖，最后通过 <code>hexo s</code> 启动本地预览服务。默认情况下，可以在浏览器中访问 <code>http://localhost:4000/</code> 查看博客。</p>
+<p>创建完成后，项目目录中会包含以下文件和文件夹：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-43-1">1</a></span>
+<span class="normal"><a href="#__codelineno-43-2">2</a></span>
+<span class="normal"><a href="#__codelineno-43-3">3</a></span>
+<span class="normal"><a href="#__codelineno-43-4">4</a></span>
+<span class="normal"><a href="#__codelineno-43-5">5</a></span>
+<span class="normal"><a href="#__codelineno-43-6">6</a></span>
+<span class="normal"><a href="#__codelineno-43-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1"></a>blog/
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2"></a>├── _config.yml
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3"></a>├── package.json
+</span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4"></a>├── scaffolds/
+</span><span id="__span-43-5"><a id="__codelineno-43-5" name="__codelineno-43-5"></a>├── source/
+</span><span id="__span-43-6"><a id="__codelineno-43-6" name="__codelineno-43-6"></a>│   └── _posts/
+</span><span id="__span-43-7"><a id="__codelineno-43-7" name="__codelineno-43-7"></a>└── themes/
+</span></code></pre></div></td></tr></table></div>
+<p>其中，<code>_config.yml</code> 保存网站的基本配置，<code>themes/</code> 用来存放主题，<code>source/_posts/</code> 则是存放博客文章的地方。</p>
+<p><strong>编写博客文章</strong></p>
+<p><span>Hexo<span class="heti-spacing"> </span></span>中的文章以<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件保存。可以直接在 <code>source/_posts/</code> 目录下创建文件，也可以使用如下命令：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-44-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1"></a>hexo new "我的第一篇博客"
+</span></code></pre></div></td></tr></table></div>
+<p><span>Hexo<span class="heti-spacing"> </span></span>会根据文章模板创建相应的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件。</p>
+<p>一篇文章可以写成下面这样：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-45-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-45-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-45-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-45-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-45-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-45-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-45-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-45-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-45-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-45-10">10</a></span>
+<span class="normal"><a href="#__codelineno-45-11">11</a></span>
+<span class="normal"><a href="#__codelineno-45-12">12</a></span>
+<span class="normal"><a href="#__codelineno-45-13">13</a></span>
+<span class="normal"><a href="#__codelineno-45-14">14</a></span>
+<span class="normal"><a href="#__codelineno-45-15">15</a></span>
+<span class="normal"><a href="#__codelineno-45-16">16</a></span>
+<span class="normal"><a href="#__codelineno-45-17">17</a></span>
+<span class="normal"><a href="#__codelineno-45-18">18</a></span>
+<span class="normal"><a href="#__codelineno-45-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1"></a>---
+</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2"></a>title: 我的第一篇博客
+</span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3"></a>date: 2026-12-08
+</span><span id="__span-45-4"><a id="__codelineno-45-4" name="__codelineno-45-4"></a>tags:
+</span><span id="__span-45-5"><a id="__codelineno-45-5" name="__codelineno-45-5"></a>  - Markdown
+</span><span id="__span-45-6"><a id="__codelineno-45-6" name="__codelineno-45-6"></a>  - 学习笔记
+</span><span id="__span-45-7"><a id="__codelineno-45-7" name="__codelineno-45-7"></a>categories:
+</span><span id="__span-45-8"><a id="__codelineno-45-8" name="__codelineno-45-8"></a>  - 技术
+</span><span id="__span-45-9"><a id="__codelineno-45-9" name="__codelineno-45-9"></a>---
+</span><span id="__span-45-10"><a id="__codelineno-45-10" name="__codelineno-45-10"></a>
+</span><span id="__span-45-11"><a id="__codelineno-45-11" name="__codelineno-45-11"></a># 我的第一篇博客
+</span><span id="__span-45-12"><a id="__codelineno-45-12" name="__codelineno-45-12"></a>
+</span><span id="__span-45-13"><a id="__codelineno-45-13" name="__codelineno-45-13"></a>今天开始使用 Markdown 整理学习笔记。
+</span><span id="__span-45-14"><a id="__codelineno-45-14" name="__codelineno-45-14"></a>
+</span><span id="__span-45-15"><a id="__codelineno-45-15" name="__codelineno-45-15"></a>## 学习内容
+</span><span id="__span-45-16"><a id="__codelineno-45-16" name="__codelineno-45-16"></a>
+</span><span id="__span-45-17"><a id="__codelineno-45-17" name="__codelineno-45-17"></a>- Markdown 基础语法
+</span><span id="__span-45-18"><a id="__codelineno-45-18" name="__codelineno-45-18"></a>- Git 与 GitHub
+</span><span id="__span-45-19"><a id="__codelineno-45-19" name="__codelineno-45-19"></a>- Python 编程
+</span></code></pre></div></td></tr></table></div>
+<p>文件开头由 <code>---</code> 包围的部分称为<span><span class="heti-spacing"> </span>YAML Front Matter</span>，用于记录文章的标题、日期、标签和分类等信息。其后的内容按照普通<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>语法编写。</p>
+<p><span>Hexo<span class="heti-spacing"> </span></span>会读取这些信息，生成文章页面，并根据标签和分类组织文章。更换主题后，博客的首页布局、文章列表、字体和配色也会随之变化，而文章本身仍然保存在<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件中。</p>
+<p><strong>生成和部署博客</strong></p>
+<p>在本地写完文章后，可以执行：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-46-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1"></a>hexo g
+</span></code></pre></div></td></tr></table></div>
+<p><span>Hexo<span class="heti-spacing"> </span></span>会生成静态网站文件，默认保存在 <code>public/</code> 目录中。配置好相应的部署插件和目标后，可以执行：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-47-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1"></a>hexo d
+</span></code></pre></div></td></tr></table></div>
+<p>将网站发布到指定平台。<span>Hexo<span class="heti-spacing"> </span></span>支持将博客部署到<span class="heti-skip"><span class="heti-spacing"> </span>GitHub Pages<span class="heti-spacing"> </span></span>等静态网站托管服务，也可以通过其他部署工具发布到自己的服务器。</p>
+<p>另一个常用的博客生成工具是<a href="https://gohugo.io/"><span><span class="heti-spacing"> </span>Hugo</span></a>。<span>Hugo<span class="heti-spacing"> </span></span>同样支持用<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>编写文章，并提供主题、文章分类和网站构建等功能。</p>
+<h3 id="markdown_5">使用<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>制作演示文稿</h3>
+<p><span>Markdown<span class="heti-spacing"> </span></span>还可以用来制作演示文稿。这里需要借助<a href="https://revealjs.com/"><span><span class="heti-spacing"> </span>reveal.js</span></a>，这一技术能做到在浏览器中展示具有页面切换、动画、代码高亮和演示者视图的幻灯片。接下来，我们用前面介绍过的<span class="heti-skip"><span class="heti-spacing"> </span>VSC<span class="heti-spacing"> </span></span>插件<span><span class="heti-spacing"> </span>Markdown Preview Enhanced</span>（MPE<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，<span>MPE<span class="heti-spacing"> </span></span>里面内置了使用<span class="heti-skip"><span class="heti-spacing"> </span>reveal.js<span class="heti-spacing"> </span></span>来渲染演示文稿的功能。我们只需要用 <code>&lt;!-- slide --&gt;</code>  分隔不同的幻灯片，其余的写法和前面的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>一样：</p>
+<div align="center">
+<img alt="MPE制作演示文稿" src="https://user-images.githubusercontent.com/1908863/28202176-caf103c4-6839-11e7-8776-942679f3698b.gif"/>
+<br/>
+</div>
+<p>如果需要幻灯片竖直翻页，则用 <code>&lt;!-- slide vertical=true --&gt;</code>。<span class="keys"><kbd class="key-escape"><span>Esc<span class="heti-spacing"> </span></span></kbd></span>键可以直接预览全部的页面。</p>
+<p>在 <code>.md</code> 文件的最前面，可以用 <code>presentation</code> 来进行配置，例如，如果要设置长宽，就可以写：</p>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-48-1">1</a></span>
+<span class="normal"><a href="#__codelineno-48-2">2</a></span>
+<span class="normal"><a href="#__codelineno-48-3">3</a></span>
+<span class="normal"><a href="#__codelineno-48-4">4</a></span>
+<span class="normal"><a href="#__codelineno-48-5">5</a></span>
+<span class="normal"><a href="#__codelineno-48-6">6</a></span>
+<span class="normal"><a href="#__codelineno-48-7">7</a></span>
+<span class="normal"><a href="#__codelineno-48-8">8</a></span>
+<span class="normal"><a href="#__codelineno-48-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1"></a>---
+</span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2"></a>presentation:
+</span><span id="__span-48-3"><a id="__codelineno-48-3" name="__codelineno-48-3"></a>  width: 800
+</span><span id="__span-48-4"><a id="__codelineno-48-4" name="__codelineno-48-4"></a><span class="gu">  height: 600</span>
+</span><span id="__span-48-5"><a id="__codelineno-48-5" name="__codelineno-48-5"></a><span class="gu">---</span>
+</span><span id="__span-48-6"><a id="__codelineno-48-6" name="__codelineno-48-6"></a>
+</span><span id="__span-48-7"><a id="__codelineno-48-7" name="__codelineno-48-7"></a>&lt;!-- slide --&gt;
+</span><span id="__span-48-8"><a id="__codelineno-48-8" name="__codelineno-48-8"></a>
+</span><span id="__span-48-9"><a id="__codelineno-48-9" name="__codelineno-48-9"></a>Your slides goes here...
+</span></code></pre></div></td></tr></table></div>
+<p>具体请见<a href="https://shd101wyy.github.io/markdown-preview-enhanced/#/presentation"><span><span class="heti-spacing"> </span>MPE - Presentation Writer</span></a>。</p>
+<p>另两个工具是
+<a href="https://github.com/webpro/reveal-md">reveal-md</a> 和 <a href="https://cn.sli.dev/guide/">Slidev</a> ，同样基于 Markdown 制作演示文稿， 提供丰富的主题、代码高亮、动画和交互功能。</p>
+<h3 id="_17">在线书籍与其他文档工具</h3>
+<p>如果需要将大量<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件组织成一本结构完整的书籍，还可以使用专门的文档构建工具。</p>
+<p><a href="https://rust-lang.github.io/mdBook/"><span>mdBook<span class="heti-spacing"> </span></span></a>就是其中一个例子。它可以把多个<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件组织成带有章节目录、前后翻页和全文搜索功能的在线书籍。<span>mdBook<span class="heti-spacing"> </span></span>使用 <code>SUMMARY.md</code> 文件描述书籍的章节结构，例如：</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-49-1">1</a></span>
+<span class="normal"><a href="#__codelineno-49-2">2</a></span>
+<span class="normal"><a href="#__codelineno-49-3">3</a></span>
+<span class="normal"><a href="#__codelineno-49-4">4</a></span>
+<span class="normal"><a href="#__codelineno-49-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1"></a># Summary
+</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2"></a>
+</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3"></a>- [前言](README.md)
+</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4"></a>- [第一章：基础知识](chapter1.md)
+</span><span id="__span-49-5"><a id="__codelineno-49-5" name="__codelineno-49-5"></a>- [第二章：进阶内容](chapter2.md)
+</span></code></pre></div></td></tr></table></div>
+<p><span>mdBook<span class="heti-spacing"> </span></span>会根据这些条目生成目录，并将相应的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>文件转换为书籍中的页面。<span>Rust<span class="heti-spacing"> </span></span>社区的部分技术文档也采用这种方式编写。</p>
+<p>此外还有两个工具：</p>
+<ul>
+<li>
+<p><a href="https://book.d2l.ai/">d2lbook</a> ：可以用于构建包含代码、公式和交互式内容的技术书籍，与《<a href="https://d2l.ai/">动手学深度学习</a>》这本书的文档生态有关。</p>
+</li>
+<li>
+<p><a href="https://www.sphinx-doc.org/en/master/">Sphinx</a>，广泛应用于<span class="heti-skip"><span class="heti-spacing"> </span>Python<span class="heti-spacing"> </span></span>项目的文档编写，可以通过<a href="https://myst-parser.readthedocs.io/en/v0.15.1/index.html"><span class="heti-skip"><span class="heti-spacing"> </span>MyST<span class="heti-spacing"> </span></span></a>等扩展支持<span><span class="heti-spacing"> </span>Markdown</span>。</p>
+</li>
+</ul>
+<h2 id="_18">参考资料和进一步阅读</h2>
+<ul>
+<li><a href="https://commonmark.org/help/tutorial/">Markdown Tutorial - Introduction</a></li>
+<li><a href="https://markdown.com.cn/">中文<span class="heti-skip"><span class="heti-spacing"> </span>MARKDOWN<span class="heti-spacing"> </span></span>学习与写作指南</a></li>
+<li><a href="https://www.runoob.com/markdown/md-tutorial.html"><span>Markdown<span class="heti-spacing"> </span></span>教程<span class="heti-skip"><span class="heti-spacing"> </span>|<span class="heti-spacing"> </span></span>菜鸟教程</a></li>
+<li><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Basic writing and formatting syntax - GitHub Docs</a></li>
+<li><span>Vader_ZH<span class="heti-spacing"> </span></span>前辈在<span class="heti-skip"><span class="heti-spacing"> </span>CC98<span class="heti-spacing"> </span></span>上的教程：<ul>
+<li>【学习天地】<span>Markdown<span class="heti-spacing"> </span></span>使用指南——面向小白的<span class="heti-skip"><span class="heti-spacing"> </span>markdown<span class="heti-spacing"> </span></span>学习指引<a href="https://www.cc98.org/topic/6091084"><span class="heti-skip"><span class="heti-spacing"> </span>https://www.cc98.org/topic/6091084<span class="heti-spacing"> </span></span></a>复制本链接到浏览器或者打开【CC98】微信小程序查看<span><span class="heti-spacing"> </span>~</span></li>
+<li>【学习天地】VSCode+MPE：远比<span class="heti-skip"><span class="heti-spacing"> </span>LaTeX<span class="heti-spacing"> </span></span>容易上手的排版工具——一份面向小白的<span class="heti-skip"><span class="heti-spacing"> </span>Markdown<span class="heti-spacing"> </span></span>排版教程<a href="https://www.cc98.org/topic/6090584"><span class="heti-skip"><span class="heti-spacing"> </span>https://www.cc98.org/topic/6090584<span class="heti-spacing"> </span></span></a>复制本链接到浏览器或者打开【CC98】微信小程序查看<span><span class="heti-spacing"> </span>~</span></li>
+</ul>
+</li>
+<li><span>TonyCrane<span class="heti-spacing"> </span></span>的文档：<ul>
+<li><a href="https://hypotensor.tonycrane.cc/ta/markdown/syntax/">常见错误用法集锦</a></li>
+<li><a href="https://hypotensor.tonycrane.cc/ta/markdown/suggestions/">其他编写建议</a></li>
+</ul>
+</li>
+</ul>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<nav aria-label="页脚" class="md-footer__inner md-grid">
+<a aria-label="上一页: 开源软件与许可证" class="md-footer__link md-footer__link--prev" href="../git/open-source/">
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</div>
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                上一页
+              </span>
+<div class="md-ellipsis">
+                开源软件与许可证
+              </div>
+</div>
+</a>
+<a aria-label="下一页: 浅谈 C 语言的数据类型" class="md-footer__link md-footer__link--next" href="../misc/c-types/">
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                下一页
+              </span>
+<div class="md-ellipsis">
+                浅谈 C 语言的数据类型
+              </div>
+</div>
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+</div>
+</a>
+</nav>
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Copyright © 2026 GoldfishHorse；基于 <a href="https://github.com/ZhouTimeMachine/2023_FPA" rel="noopener" target="_blank">ZhouTimeMachine/2023_FPA</a> 修改
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.footer"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../js/katex.js"></script>
+<script src="../js/sorting.js"></script>
+</body>
+</html>
